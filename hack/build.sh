@@ -10,8 +10,8 @@
 # the release download URL), the .repo and .sources files and the public key. It also
 # keeps the state between runs: state/<tool>.txt lists the releases a tool's indexes
 # were built from, rpm/<tool>/releases/<tag>/ the per-release RPM metadata, and
-# apt/<tool>/<tag>.Packages each release's Packages asset. So a run only downloads the
-# RPMs of new releases and skips a tool whose releases did not change.
+# apt/<tool>/<tag>.Packages the index stanzas of each release's .debs. So a run only
+# downloads the packages of new releases and skips a tool whose releases did not change.
 #
 # <apt-out>/<tool>/ gets the APT index (Packages, Packages.xz, Release, InRelease,
 # Release.gpg) of every tool whose releases changed, for the release apt-<tool> of this
@@ -55,7 +55,7 @@ sign() {
 }
 
 # Published releases with a version tag as "<tag> <asset name> <download url>" lines,
-# for the .deb, .rpm and Packages assets.
+# for the .deb and .rpm assets.
 releases() {
   local tool="$1" page=1 out
   while :; do
@@ -64,38 +64,40 @@ releases() {
     [[ "$(jq length <<<"${out}")" != 0 ]] || break
     jq -r '.[] | select(.draft == false and (.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")))
       | .tag_name as $tag | .assets[]
-      | select(.name == "Packages" or (.name | test("\\.(deb|rpm)$")))
+      | select(.name | test("\\.(deb|rpm)$"))
       | "\($tag) \(.name) \(.browser_download_url) \(.id)"' <<<"${out}"
     page=$((page + 1))
   done | sort
 }
 
 apt_index() {
-  local tool="$1" tags="$2"
-  local tag dir="${apt_out}/${tool}" suite
+  local tool="$1" tags="$2" assets="$3"
+  local tag cached dir="${apt_out}/${tool}" suite
   suite="${name}/releases/download/apt-${tool}/"
   mkdir -p "${site}/apt/${tool}" "${dir}"
   for tag in ${tags}; do
-    local cached="${site}/apt/${tool}/${tag}.Packages"
-    if [[ ! -s "${cached}" ]]; then
-      curl "${curl_args[@]}" -o "${cached}" \
-        "https://github.com/${owner}/${tool}/releases/download/${tag}/Packages"
-    fi
+    cached="${site}/apt/${tool}/${tag}.Packages"
+    [[ ! -s "${cached}" ]] || continue
+    mkdir -p "${work}/deb/${tool}/${tag}"
+    awk -v tag="${tag}" '$1 == tag && $2 ~ /\.deb$/ { print $3 }' <<<"${assets}" |
+      while read -r url; do
+        curl "${curl_args[@]}" -o "${work}/deb/${tool}/${tag}/${url##*/}" "${url}"
+      done
+    # Run in the parent directory, the stanzas get Filename: <tag>/<file>.deb.
+    (cd "${work}/deb/${tool}" && apt-ftparchive packages "${tag}") |
+      sed "s#^Filename: #Filename: ${tool}/releases/download/#" >"${work}/Packages"
+    mv "${work}/Packages" "${cached}"
+    rm -rf "${work}/deb/${tool}/${tag}"
   done
   # Releases that are gone upstream leave the index.
   for cached in "${site}/apt/${tool}"/*.Packages; do
     tag="$(basename "${cached}" .Packages)"
     grep -qxF "${tag}" <<<"${tags}" || rm -f "${cached}"
   done
-  : >"${dir}/Packages"
+  # apt-ftparchive ends every stanza with an empty line.
   for tag in ${tags}; do
-    # Stanzas are separated by an empty line; the cached file may lack the last one.
-    sed "s#^Filename: \./#Filename: ${tool}/releases/download/${tag}/#" \
-      "${site}/apt/${tool}/${tag}.Packages" | sed '/^$/d; s/^Package:/\nPackage:/' >>"${dir}/Packages"
-  done
-  # The first stanza got a leading empty line from the substitution above.
-  sed -i '1{/^$/d}' "${dir}/Packages"
-  echo >>"${dir}/Packages"
+    cat "${site}/apt/${tool}/${tag}.Packages"
+  done >"${dir}/Packages"
   xz -9 --keep --force "${dir}/Packages"
   (
     cd "${dir}"
@@ -192,7 +194,7 @@ for tool in ${tools}; do
     continue
   fi
   echo "${tool}: building indexes for $(wc -l <<<"${tags}") releases"
-  apt_index "${tool}" "${tags}"
+  apt_index "${tool}" "${tags}" "${assets}"
   rpm_repo "${tool}" "${tags}" "${assets}"
   printf '%s\n' "${state}" >"${site}/state/${tool}.txt"
 done

@@ -99,10 +99,11 @@ renovate.json                  action updates
 ### How it works
 
 - **Release list.** `hack/build.sh` reads the published releases with a `vX.Y.Z` tag of
-  each tool from the GitHub API, with their `.deb`, `.rpm` and `Packages` assets.
-- **APT.** Every tool release already has a `Packages` asset (written by its
-  `release.yaml`) with `Filename: ./<file>.deb`. The index is all of them concatenated,
-  with `Filename` rewritten to `<tool>/releases/download/<tag>/<file>.deb`. apt reads it
+  each tool from the GitHub API, with their `.deb` and `.rpm` assets.
+- **APT.** For every release, `apt-ftparchive packages` writes the stanzas of its two
+  `.deb` files, with `Filename` rewritten to `<tool>/releases/download/<tag>/<file>.deb`.
+  The index is the stanzas of all releases. The tool releases carry no apt index of
+  their own. apt reads it
   as a flat repository with URI `https://github.com/<owner>/` and suite
   `distribution/releases/download/apt-<tool>/`. In a flat repository, `Filename` is
   relative to the URI, not to the suite, so apt fetches the tool's release asset. The
@@ -118,10 +119,10 @@ renovate.json                  action updates
 - **State.** The `gh-pages` branch is both the site and the state: `state/<tool>.txt`
   lists the release assets (tag, name, asset ID) the tool's indices were built from,
   `rpm/<tool>/releases/<tag>/` keeps the metadata of each release and
-  `apt/<tool>/<tag>.Packages` each release's `Packages` asset. A run downloads only the
-  RPMs of new releases and skips a tool whose list did not change. A re-uploaded asset gets
+  `apt/<tool>/<tag>.Packages` the stanzas of each release. A run downloads only the
+  packages of new releases and skips a tool whose list did not change. A re-uploaded asset gets
   a new ID and so triggers a rebuild. Deleting `gh-pages` makes the next run rebuild
-  everything; that downloads all RPMs once, about 6 GB.
+  everything; that downloads every package once, about 12 GB.
 - **Order.** `publish.yaml` uploads the APT index before it pushes `gh-pages`. If the
   upload fails, the state stays old and the next run tries again. `Packages` goes up
   before `InRelease`, so apt does not see hashes of files that are not there yet. There

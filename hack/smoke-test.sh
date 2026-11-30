@@ -51,27 +51,41 @@ sed "s#^baseurl=.*#baseurl=${local_url}/pages/rpm/${tool}/#; s#^gpgkey=.*#gpgkey
 # The packages are signed with the release key, repomd.xml with the build's key.
 cat "${key}" "${site}/gpg.asc" >"${work}/key.asc"
 
-oldest="$(awk '/^Version:/ { print $2 }' "${apt_out}/${tool}/Packages" | sort -uV | head -1)"
-newest="$(awk '/^Version:/ { print $2 }' "${apt_out}/${tool}/Packages" | sort -uV | tail -1)"
-echo "${tool}: testing ${newest} and ${oldest}"
+# Newest first. The newest release may need runtime helpers newer than the test
+# distribution has (Podman 6 needs netavark 2.0, Debian 13 ships 1.x, see the podman
+# README), so each container installs the newest release its distribution can satisfy,
+# then the oldest release.
+versions="$(awk '/^Version:/ { print $2 }' "${apt_out}/${tool}/Packages" | sort -urV | tr '\n' ' ')"
+oldest="${versions% }"
+oldest="${oldest##* }"
+echo "${tool}: testing the newest installable release and ${oldest}"
 
 docker run --rm --network host \
   -v "${work}/${tool}.sources:/etc/apt/sources.list.d/${tool}.sources:ro" \
-  docker.io/library/debian:trixie sh -euxc "
+  docker.io/library/debian:trixie sh -euc "
     apt-get update
     # The packages come from github.com over HTTPS; the slim image has no CA bundle.
     apt-get install -y --no-install-recommends ca-certificates
-    apt-get install -y --no-install-recommends ${tool}=${newest}
+    for version in ${versions}; do
+      apt-get install -s --no-install-recommends ${tool}=\${version} >/dev/null 2>&1 || continue
+      echo \"installing ${tool} \${version}\"
+      apt-get install -y --no-install-recommends ${tool}=\${version}
+      break
+    done
     ${tool} --version
     apt-get install -y --no-install-recommends --allow-downgrades ${tool}=${oldest}
     ${tool} --version"
 
-# rpm versions carry no epoch and use - before the release.
+# rpm versions carry no epoch.
 docker run --rm --network host \
   -v "${work}/${tool}.repo:/etc/yum.repos.d/${tool}.repo:ro" \
   -v "${work}/key.asc:/key.asc:ro" \
-  registry.fedoraproject.org/fedora:43 sh -euxc "
-    dnf -y install ${tool}-${newest#*:}
+  registry.fedoraproject.org/fedora:43 sh -euc "
+    dnf -y makecache
+    for version in ${versions}; do
+      version=\${version#*:}
+      dnf -y install ${tool}-\${version} && break
+    done
     ${tool} --version
     dnf -y downgrade ${tool}-${oldest#*:} || dnf -y install --allowerasing ${tool}-${oldest#*:}
     ${tool} --version"

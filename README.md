@@ -18,7 +18,8 @@ builds.
 ## apt (Debian, Ubuntu)
 
 Needs apt 2.3.10 or newer (Debian 12, Ubuntu 22.04 and later) for the key inside the
-`.sources` file. For skopeo; use `buildah` or `podman` in place of `skopeo` for the others:
+`.sources` file, and `ca-certificates`, because the packages come from github.com over
+HTTPS. For skopeo; use `buildah` or `podman` in place of `skopeo` for the others:
 
 ```sh
 curl -fsSL https://podman-container-tools-community.github.io/distribution/apt/skopeo.sources |
