@@ -58,8 +58,26 @@ The repository metadata is on GitHub Pages; every package entry carries the down
 of the tool's release (`xml:base`).
 
 **openSUSE:** zypper ignores `xml:base` and looks for the packages on GitHub Pages, so
-this repository does not work with zypper. Install the `.rpm` from the release instead,
-as the installation instructions of the tool's repository describe.
+this repository does not work with zypper. Install a single `.rpm` instead, see below.
+
+## A single rpm without a repository (openSUSE and others)
+
+Download the `.rpm` for your architecture from the tool's release
+([skopeo](https://github.com/podman-container-tools-community/skopeo/releases),
+[buildah](https://github.com/podman-container-tools-community/buildah/releases),
+[podman](https://github.com/podman-container-tools-community/podman/releases)), check its
+signature (`dnf install` and `zypper install` do not check local files) and install it:
+
+```sh
+sudo rpm --import https://podman-container-tools-community.github.io/distribution/gpg.asc
+rpm -K skopeo-1.25.2-1.x86_64.rpm
+sudo zypper install ./skopeo-1.25.2-1.x86_64.rpm   # or: sudo dnf install ./skopeo-1.25.2-1.x86_64.rpm
+```
+
+`rpm -K` has to report `signatures OK`. Nothing updates a package installed this way;
+install the next release the same way. On openSUSE, the packages need
+`libcontainers-common`, which they accept from the next release of each tool on; older
+releases require `containers-common`, which openSUSE does not have.
 
 ## Runtime requirements
 
@@ -67,7 +85,8 @@ The packages depend on the distribution's runtime helpers and on its `/etc/conta
 configuration. When the distribution's versions are too old for a release, apt and dnf
 refuse to install that release, and an older one still works. For example, Podman 6
 needs netavark 2.0, so on Debian 13 (netavark 1.x) install Podman 5:
-`sudo apt install podman=6:5.8.11`. The `README.md` of each tool repository lists the requirements.
+`sudo apt install podman=6:5.8.11`. The `README.md` of each tool repository lists the
+requirements.
 
 ## Signatures
 
