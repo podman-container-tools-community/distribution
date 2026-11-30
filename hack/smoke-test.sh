@@ -59,6 +59,8 @@ docker run --rm --network host \
   -v "${work}/${tool}.sources:/etc/apt/sources.list.d/${tool}.sources:ro" \
   docker.io/library/debian:trixie sh -euxc "
     apt-get update
+    # The packages come from github.com over HTTPS; the slim image has no CA bundle.
+    apt-get install -y --no-install-recommends ca-certificates
     apt-get install -y --no-install-recommends ${tool}=${newest}
     ${tool} --version
     apt-get install -y --no-install-recommends --allow-downgrades ${tool}=${oldest}
