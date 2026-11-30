@@ -118,6 +118,9 @@ renovate.json                  action updates
   them into `rpm/<tool>/repodata` and keeps `xml:base`. dnf 4 and dnf 5 download from
   `xml:base`; zypper ignores it (tested on openSUSE Tumbleweed), so openSUSE is not
   supported. `repomd.xml.asc` is the detached signature for `repo_gpgcheck`.
+  The `.repo` file sets `priority=10` (dnf's default is 99): RHEL and its rebuilds ship
+  skopeo with epoch 3 and, on EL10, podman with epoch 7, above ours, so without it dnf
+  keeps or installs the distribution's package.
 - **State.** The `gh-pages` branch is both the site and the state: `state/<tool>.txt`
   lists the release assets (tag, name, asset ID) the tool's indices were built from,
   `rpm/<tool>/releases/<tag>/` keeps the metadata of each release and

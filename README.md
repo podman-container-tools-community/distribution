@@ -77,8 +77,8 @@ not have.
 
 ## Good to know
 
-- The packages carry an epoch (skopeo 2, buildah 3, podman 6; on Fedora buildah 2,
-  podman 5), so they stay ahead of your distribution's own packages on upgrades.
+- Once a repository is added, upgrades keep the tool on these builds: with apt through
+  the packages' epoch, with dnf through the repository's `priority=10`.
 - Runtime helpers such as `netavark`, `conmon` and `passt` come from your distribution.
   Podman 6 needs netavark 2.0; on Debian 13 install Podman 5:
   `sudo apt install podman=6:5.8.11`. buildah and podman don't install on Ubuntu 22.04,

@@ -162,6 +162,8 @@ Suites: ${name}/releases/download/apt-${tool}/
 Signed-By:
 ${key}
 EOF
+  # priority wins over the distribution's package whatever its epoch (RHEL's skopeo and
+  # podman are higher than ours).
   cat >"${site}/rpm/${tool}.repo" <<EOF
 [${owner}-${tool}]
 name=${tool} from ${owner}
@@ -170,6 +172,7 @@ enabled=1
 gpgcheck=1
 repo_gpgcheck=1
 gpgkey=${pages_url}/gpg.asc
+priority=10
 EOF
 }
 
