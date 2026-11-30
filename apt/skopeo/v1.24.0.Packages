@@ -1,0 +1,34 @@
+Package: skopeo
+Architecture: amd64
+Version: 2:1.24.0
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/skopeo/issues>
+Installed-Size: 27305
+Depends: golang-github-containers-common | containers-common
+Filename: skopeo/releases/download/v1.24.0/skopeo_1.24.0_amd64.deb
+Size: 11091844
+MD5sum: 21d739a707ddfde32fdfdaabc9b26c2f
+SHA1: dd621ae916cccb6af4500eb468c87bbcb50609b6
+SHA256: 83501158fd14c8f7871332703a3d4a28bc9a47d86dca01242646adb5569235b3
+SHA512: 9af548e6cff4acdf0cb0490f4e2205bf81b789fa7de53d61fa2fd77c55cad2a4fa18e1f7aba6ebc414fa5b143b84e08f497ebc39b976fbd9cb0b927bc7106183
+Homepage: https://github.com/podman-container-tools-community/skopeo
+Description: Community-built static skopeo (upstream: github.com/podman-container-tools/skopeo).
+ Work with remote container images and registries.
+
+Package: skopeo
+Architecture: arm64
+Version: 2:1.24.0
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/skopeo/issues>
+Installed-Size: 25174
+Depends: golang-github-containers-common | containers-common
+Filename: skopeo/releases/download/v1.24.0/skopeo_1.24.0_arm64.deb
+Size: 10058414
+MD5sum: fe2e9e7b15169e754bea3028a0994d3f
+SHA1: 0106146d8206321508d4277fdbf0a6d8cd460477
+SHA256: c233bd548d63fbf0eddb61b4a7c7618ca098da4a1b27e81706113fd67bdcddbf
+SHA512: 58fdce2cd88d2c5ccc74597af04f2f5ad40364ce27993d08f0f6dff903beadac304d1ac402a6dbac41b07d8b50a4ebf9dc499fa9d77bbdec4d8e51de61599e1f
+Homepage: https://github.com/podman-container-tools-community/skopeo
+Description: Community-built static skopeo (upstream: github.com/podman-container-tools/skopeo).
+ Work with remote container images and registries.
+

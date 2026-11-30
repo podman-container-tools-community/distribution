@@ -1,0 +1,36 @@
+Package: buildah
+Architecture: amd64
+Version: 3:1.33.6
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/buildah/issues>
+Installed-Size: 30346
+Depends: golang-github-containers-common | containers-common, netavark
+Recommends: crun | runc, uidmap, fuse-overlayfs
+Filename: buildah/releases/download/v1.33.6/buildah_1.33.6_amd64.deb
+Size: 12210554
+MD5sum: 94d551416c429cfbee9d1e45bd5c6bd7
+SHA1: 54ad95d6f086a4d6e8558bbc84ac233f9a2cf01a
+SHA256: 42bfb0eaaf7ea4621e021ce7ee1ddb2b14615babd439a3a8892be040b4526925
+SHA512: ea020bceb88975676b079b1c2a0987357e903f3f92e7af0a6367455162446ff373c69d420fb34be988b2f378838f6c49a8fad3f5f60d76c8f9dec18b6058a50b
+Homepage: https://github.com/podman-container-tools-community/buildah
+Description: Community-built static buildah (upstream: github.com/podman-container-tools/buildah).
+ Build OCI container images, with or without a Containerfile.
+
+Package: buildah
+Architecture: arm64
+Version: 3:1.33.6
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/buildah/issues>
+Installed-Size: 28002
+Depends: golang-github-containers-common | containers-common, netavark
+Recommends: crun | runc, uidmap, fuse-overlayfs
+Filename: buildah/releases/download/v1.33.6/buildah_1.33.6_arm64.deb
+Size: 11057326
+MD5sum: 86a4f0da6b3106ac7e1820b361ab1134
+SHA1: c131570be15468751ecc59029064dff851c16f90
+SHA256: 6da6af35fcba31d11350f48227ad6d66ba4bc1963c7be9ad2499785411fb8f4e
+SHA512: b70b81873802f1a0989538a7fd47ef4d441a654bdcace9de0169d87b114588a008a6626e3b85091fa454526484235a7b01e28e9c0e67d98015063bdf5203bc87
+Homepage: https://github.com/podman-container-tools-community/buildah
+Description: Community-built static buildah (upstream: github.com/podman-container-tools/buildah).
+ Build OCI container images, with or without a Containerfile.
+

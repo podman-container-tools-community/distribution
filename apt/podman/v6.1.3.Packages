@@ -1,0 +1,40 @@
+Package: podman
+Architecture: amd64
+Version: 6:6.1.3
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/podman/issues>
+Installed-Size: 83342
+Depends: conmon, crun | runc, netavark (>= 2.0.0), passt, golang-github-containers-common (>= 0.68) | containers-common (>= 0.68)
+Recommends: aardvark-dns (>= 2.0.0), catatonit | tini | dumb-init, uidmap, fuse-overlayfs, dbus-user-session
+Conflicts: podman-remote
+Replaces: podman-remote
+Filename: podman/releases/download/v6.1.3/podman_6.1.3_amd64.deb
+Size: 33607404
+MD5sum: d60288e43a977bdff43fd067f23b0f06
+SHA1: 1dfbdb26a5de47099529302ac5b885d30b1cc781
+SHA256: b09685f6385f99be6bc00a9cd547966404203d31271597f66f064e19bdc30d1f
+SHA512: f5bfd98c022a73a8d516e4cc809e12efd6e91ad0e4e2575d36e35517a0dcb5063eae9d9d134d00fbd131fdae92a25a185184ecf528d9bda42be25218ddb367a2
+Homepage: https://github.com/podman-container-tools-community/podman
+Description: Community-built static podman (upstream: github.com/podman-container-tools/podman).
+ Manage pods, containers and container images.
+
+Package: podman
+Architecture: arm64
+Version: 6:6.1.3
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/podman/issues>
+Installed-Size: 76789
+Depends: conmon, crun | runc, netavark (>= 2.0.0), passt, golang-github-containers-common (>= 0.68) | containers-common (>= 0.68)
+Recommends: aardvark-dns (>= 2.0.0), catatonit | tini | dumb-init, uidmap, fuse-overlayfs, dbus-user-session
+Conflicts: podman-remote
+Replaces: podman-remote
+Filename: podman/releases/download/v6.1.3/podman_6.1.3_arm64.deb
+Size: 30324608
+MD5sum: 4ab18922935f641dbc7a5ca5ec0ae494
+SHA1: 07906a5c0ccc021bd13db79547ef7ef506b0edea
+SHA256: 34a2b61f37b1d3ed7fe31f95284a2c084681527da54501505608fc05878911d9
+SHA512: 07a2abb5bc9718cdcde77e992cd0198f1677aeebd84ab31674c1bff635a63daf0add7a57fec1d93162af187f32e338b68816aa6e6b590ab0d8a4d14cfa6b9f71
+Homepage: https://github.com/podman-container-tools-community/podman
+Description: Community-built static podman (upstream: github.com/podman-container-tools/podman).
+ Manage pods, containers and container images.
+

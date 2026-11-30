@@ -1,0 +1,40 @@
+Package: podman
+Architecture: amd64
+Version: 6:5.8.3
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/podman/issues>
+Installed-Size: 81898
+Depends: conmon, crun | runc, netavark, passt, golang-github-containers-common | containers-common
+Recommends: aardvark-dns, catatonit | tini | dumb-init, uidmap, fuse-overlayfs, dbus-user-session
+Conflicts: podman-remote
+Replaces: podman-remote
+Filename: podman/releases/download/v5.8.3/podman_5.8.3_amd64.deb
+Size: 32725466
+MD5sum: 28078002679e9e577c290f1eb2f9ee7a
+SHA1: 2e2f596235c7eca06d109ab5f35f07896903a92b
+SHA256: 5b4262bdf67ee2e31a46db7134c7135d06654a72bfa5221f1bc00101866482c1
+SHA512: bb8693c0b2a0cbdf57d546e9ae547a27414436220ee1f52f357cca243c86274c094cbd98a70f334f1ddfbaa83f6baace95b85e1dce5b6dd53df587cfb2760209
+Homepage: https://github.com/podman-container-tools-community/podman
+Description: Community-built static podman (upstream: github.com/podman-container-tools/podman).
+ Manage pods, containers and container images.
+
+Package: podman
+Architecture: arm64
+Version: 6:5.8.3
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/podman/issues>
+Installed-Size: 75744
+Depends: conmon, crun | runc, netavark, passt, golang-github-containers-common | containers-common
+Recommends: aardvark-dns, catatonit | tini | dumb-init, uidmap, fuse-overlayfs, dbus-user-session
+Conflicts: podman-remote
+Replaces: podman-remote
+Filename: podman/releases/download/v5.8.3/podman_5.8.3_arm64.deb
+Size: 29551746
+MD5sum: 6d977995dd4d061040ee052b3e1fe4ff
+SHA1: 6458b757084b141a64434874ddbac7bbe3545184
+SHA256: 16b3d89f51d7746e5df1ff85130fddbb3f5daf3e805f63428f284ee68d8a9b08
+SHA512: 803550c53eae287b4ad9b66dc249c0885c32683f9513678a2d8093adef71a7412f0ea023be474fe96f6fbcc654e16b6133b147cabcff57a4acefc50b72f35481
+Homepage: https://github.com/podman-container-tools-community/podman
+Description: Community-built static podman (upstream: github.com/podman-container-tools/podman).
+ Manage pods, containers and container images.
+
