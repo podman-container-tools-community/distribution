@@ -14,7 +14,7 @@ making any change and follow it, in particular:
 ## Agent-specific notes
 
 - Ask for clarification only when the intended change, or its effect on published
-  indexes and signing, cannot be inferred from the request and the repository.
+  indices and signing, cannot be inferred from the request and the repository.
 - When build, test or workflow behaviour changes, update `CONTRIBUTING.md`, not this
   file and not `README.md`.
 - Do not add yourself as a co-author or add any assisted-by, co-developed-by or similar

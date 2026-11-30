@@ -51,7 +51,7 @@ of the tool's release (`xml:base`).
 
 **openSUSE:** zypper ignores `xml:base` and looks for the packages on GitHub Pages, so
 this repository does not work with zypper. Install the `.rpm` from the release instead,
-as described in the tool's README.
+as the installation instructions of the tool's repository describe.
 
 ## Signatures
 
@@ -66,7 +66,7 @@ the `.repo` file points dnf at it.
 
 [`publish.yaml`](.github/workflows/publish.yaml) runs every two hours and after every
 change to `main`. It lists the published releases of the three tool repositories and
-rebuilds the indexes of each tool with new or changed releases. New releases therefore
+rebuilds the indices of each tool with new or changed releases. New releases therefore
 show up within about two hours after the tool repository publishes them. Details are in
 [`CONTRIBUTING.md`](CONTRIBUTING.md#how-it-works).
 

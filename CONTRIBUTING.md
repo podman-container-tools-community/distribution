@@ -25,7 +25,7 @@ in the tool's repository:
 3. Open a pull request. Say what you changed, why, how you tested it, and whether you
    used AI tools (see [AI guidance](#ai-guidance)).
 
-Every pull request builds all indexes with a throwaway key and installs each tool from
+Every pull request builds all indices with a throwaway key and installs each tool from
 them. [Build and test locally](#build-and-test-locally) has the commands.
 
 ## Rules
@@ -43,10 +43,10 @@ them. [Build and test locally](#build-and-test-locally) has the commands.
   `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`). Only runs on `main` sign with it and publish;
   pull requests use a throwaway key.
 - Never delete or rename an `apt-<tool>` release or move `rpm/<tool>/` on `gh-pages`:
-  users' sources point at them. The setup commands in the tool repositories' READMEs
+  users' sources point at them. The setup commands in the tool repositories' `README.md`
   point here; keep them in sync when URLs change.
 - Keep `README.md` user-facing. Everything for contributors, the rules as well as how
-  the indexes are built and tested, belongs in this file. `AGENTS.md` only points here
+  the indices are built and tested, belongs in this file. `AGENTS.md` only points here
   and adds notes for coding agents; don't repeat these rules there.
 
 ## AI guidance
@@ -81,13 +81,13 @@ is closed.
   [skopeo](https://github.com/podman-container-tools-community/skopeo),
   [buildah](https://github.com/podman-container-tools-community/buildah) and
   [podman](https://github.com/podman-container-tools-community/podman). Those repositories
-  build, sign and release the packages; this one only indexes them.
+  build, sign and release the packages; this one only indices them.
 
 ### Layout
 
 ```
 hack/build.sh                  builds the APT index and the RPM repository of every tool
-hack/smoke-test.sh             installs the newest and the oldest release from the new indexes
+hack/smoke-test.sh             installs the newest and the oldest release from the new indices
 packaging/gpg.asc              public key (the same as packaging/gpg.asc in the tool repositories)
 packaging/site/                static files of the Pages site (index.html)
 .github/workflows/publish.yaml schedule, main and pull requests: build, test, publish
@@ -116,11 +116,11 @@ renovate.json                  action updates
   `xml:base`; zypper ignores it (tested on openSUSE Tumbleweed), so openSUSE is not
   supported. `repomd.xml.asc` is the detached signature for `repo_gpgcheck`.
 - **State.** The `gh-pages` branch is both the site and the state: `state/<tool>.txt`
-  lists the release assets (tag, name, asset id) the tool's indexes were built from,
+  lists the release assets (tag, name, asset ID) the tool's indices were built from,
   `rpm/<tool>/releases/<tag>/` keeps the metadata of each release and
   `apt/<tool>/<tag>.Packages` each release's `Packages` asset. A run downloads only the
   RPMs of new releases and skips a tool whose list did not change. A re-uploaded asset gets
-  a new id and so triggers a rebuild. Deleting `gh-pages` makes the next run rebuild
+  a new ID and so triggers a rebuild. Deleting `gh-pages` makes the next run rebuild
   everything; that downloads all RPMs once, about 6 GB.
 - **Order.** `publish.yaml` uploads the APT index before it pushes `gh-pages`. If the
   upload fails, the state stays old and the next run tries again. `Packages` goes up
@@ -143,7 +143,7 @@ Needs `apt-ftparchive` (apt-utils), `createrepo_c`, `mergerepo_c`, `jq`, `gpg` a
 ```sh
 mkdir site
 TOOLS=skopeo hack/build.sh site apt                      # unsigned
-GPG_FINGERPRINT=<fpr> TOOLS=skopeo hack/build.sh site apt  # signed with a local key
+GPG_FINGERPRINT=<fingerprint> TOOLS=skopeo hack/build.sh site apt  # signed with a local key
 hack/smoke-test.sh site apt <public key of that key> skopeo
 ```
 

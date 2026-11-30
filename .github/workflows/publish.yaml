@@ -78,8 +78,9 @@ jobs:
       - name: Create throwaway GPG key
         if: env.PUBLISH != 'true'
         run: |
-          gpg --batch --passphrase '' --quick-gen-key "throwaway ${GITHUB_RUN_ID}" rsa3072 sign 1d
-          fingerprint="$(gpg --list-keys --with-colons | awk -F: '/^fpr/ { print $10; exit }')"
+          fingerprint="$(gpg --batch --status-fd 1 --passphrase '' \
+            --quick-gen-key "throwaway ${GITHUB_RUN_ID}" rsa3072 sign 1d |
+            awk '$2 == "KEY_CREATED" { print $4 }')"
           gpg --armor --export "${fingerprint}" > "${RUNNER_TEMP}/signing-key.asc"
           echo "GPG_FINGERPRINT=${fingerprint}" >> "$GITHUB_ENV"
 
