@@ -32,6 +32,10 @@ An older release: `apt list -a skopeo` shows all versions,
 `sudo apt install --allow-downgrades skopeo=<version>` installs one, and
 `sudo apt-mark hold skopeo` keeps it.
 
+Back to the distribution's package: remove `/etc/apt/sources.list.d/skopeo.sources`, run
+`sudo apt update`, then `sudo apt install --allow-downgrades skopeo=<version>` with the
+version `apt list -a skopeo` shows for the distribution.
+
 The index is a flat repository in the assets of this repository's `apt-<tool>` release.
 Its URI is `https://github.com/podman-container-tools-community/`, so that the paths in
 the index lead to the packages in the tool's releases.
@@ -47,12 +51,23 @@ sudo dnf install skopeo
 An older release: `dnf list --showduplicates skopeo` shows all versions,
 `sudo dnf install skopeo-<version>` installs one.
 
+Back to the distribution's package: remove `/etc/yum.repos.d/skopeo.repo` and run
+`sudo dnf distro-sync skopeo`.
+
 The repository metadata is on GitHub Pages; every package entry carries the download URL
 of the tool's release (`xml:base`).
 
 **openSUSE:** zypper ignores `xml:base` and looks for the packages on GitHub Pages, so
 this repository does not work with zypper. Install the `.rpm` from the release instead,
 as the installation instructions of the tool's repository describe.
+
+## Runtime requirements
+
+The packages depend on the distribution's runtime helpers and on its `/etc/containers`
+configuration. When the distribution's versions are too old for a release, apt and dnf
+refuse to install that release, and an older one still works. For example, Podman 6
+needs netavark 2.0, so on Debian 13 (netavark 1.x) install Podman 5:
+`sudo apt install podman=6:5.8.11`. The `README.md` of each tool repository lists the requirements.
 
 ## Signatures
 
