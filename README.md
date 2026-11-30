@@ -71,10 +71,11 @@ needs netavark 2.0, so on Debian 13 (netavark 1.x) install Podman 5:
 
 ## Signatures
 
-The apt index (`InRelease`, `Release.gpg`), the RPM metadata (`repomd.xml.asc`) and the
-RPM packages are signed with the same GPG key as the packages and the earlier apt
-repositories of the tool repositories:
-[`packaging/gpg.asc`](packaging/gpg.asc), fingerprint
+One GPG key signs the apt index (`InRelease`, `Release.gpg`), the RPM metadata
+(`repomd.xml.asc`) and the `.deb` and `.rpm` packages of the tool releases. This
+repository is its authoritative source:
+[`packaging/gpg.asc`](packaging/gpg.asc), also at
+`https://podman-container-tools-community.github.io/distribution/gpg.asc`, fingerprint
 `59E1 335F 8162 F5DF FE1D 4DA9 7243 E2C2 DA62 80BC`. The `.sources` file carries the key;
 the `.repo` file points dnf at it.
 

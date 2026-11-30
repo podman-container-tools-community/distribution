@@ -39,8 +39,10 @@ them. [Build and test locally](#build-and-test-locally) has the commands.
   (Europe/Berlin) with a 7-day minimum release age and automerges everything but major
   updates.
 - Runners are `ubuntu-26.04`.
-- Signing uses the tool repositories' key (`packaging/gpg.asc`, secrets
-  `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`). Only runs on `main` sign with it and publish;
+- `packaging/gpg.asc` is the authoritative public key; the tool repositories sign their
+  packages with the same key and link here instead of keeping a copy. The private key is
+  in the secrets `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`, here and in the tool
+  repositories. Only runs on `main` sign with it and publish;
   pull requests use a throwaway key.
 - Never delete or rename an `apt-<tool>` release or move `rpm/<tool>/` on `gh-pages`:
   users' sources point at them. The setup commands in the tool repositories' `README.md`
@@ -88,7 +90,7 @@ is closed.
 ```
 hack/build.sh                  builds the APT index and the RPM repository of every tool
 hack/smoke-test.sh             installs the newest and the oldest release from the new indices
-packaging/gpg.asc              public key (the same as packaging/gpg.asc in the tool repositories)
+packaging/gpg.asc              public key of the packages and indices (authoritative copy)
 packaging/site/                static files of the Pages site (index.html)
 .github/workflows/publish.yaml schedule, main and pull requests: build, test, publish
 .github/workflows/lint.yaml    pull requests: super-linter
@@ -129,8 +131,8 @@ renovate.json                  action updates
   is still a short window in which `InRelease` is old and `Packages` new, and an
   `apt update` then fails until the next try. GitHub releases have no atomic multi-file
   upload.
-- **Signing.** The same key as the tool repositories (secrets `GPG_PRIVATE_KEY` and
-  `GPG_PASSPHRASE`). Pull requests sign with a throwaway key made in the run, so the
+- **Signing.** The key in `packaging/gpg.asc` (secrets `GPG_PRIVATE_KEY` and
+  `GPG_PASSPHRASE`), the same one the tool repositories sign their packages with. Pull requests sign with a throwaway key made in the run, so the
   signing and verification steps run too; nothing is published.
 - **Tests.** `hack/smoke-test.sh` runs a local server that serves the new site and the new
   APT index under the paths of the real hosts and redirects everything else to
