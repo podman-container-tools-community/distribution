@@ -11,9 +11,7 @@ the newest one. The packages are not copied here. Each index entry points at the
 release lists in its signed `checksums.txt`.
 
 Each tool has its own repository, so adding the one for skopeo does not replace the
-distribution's podman. The packages use a higher epoch than the distributions' packages:
-once a repository is added, `apt upgrade` and `dnf upgrade` keep that tool on these
-builds.
+distribution's podman.
 
 ## apt (Debian, Ubuntu)
 
@@ -79,14 +77,23 @@ install the next release the same way. On openSUSE, the packages need
 `libcontainers-common`, which they accept from the next release of each tool on; older
 releases require `containers-common`, which openSUSE does not have.
 
-## Runtime requirements
+## Packages
 
-The packages depend on the distribution's runtime helpers and on its `/etc/containers`
-configuration. When the distribution's versions are too old for a release, apt and dnf
-refuse to install that release, and an older one still works. For example, Podman 6
-needs netavark 2.0, so on Debian 13 (netavark 1.x) install Podman 5:
-`sudo apt install podman=6:5.8.11`. The `README.md` of each tool repository lists the
-requirements.
+| Tool | Epoch | Depends on | Notes |
+|------|-------|------------|-------|
+| skopeo | 2 | `containers-common` | |
+| buildah | 3 (Fedora: 2) | `containers-common`, `netavark` | Not installable on Ubuntu 22.04, which has no netavark. Upstream's COPR builds (epoch 102) win over these. |
+| podman | 6 (Fedora: 5) | `containers-common`, `conmon`, `crun` or `runc`, `netavark`, `passt` | Podman 6 needs netavark 2.0 and containers-common 0.68: on Debian 13 (netavark 1.x) install Podman 5, `sudo apt install podman=6:5.8.11`. Replaces `podman-remote` (and `podmansh` on Fedora). |
+
+`containers-common` stands for the package that owns `/etc/containers` (`policy.json`,
+`registries.conf`): `golang-github-containers-common` on Debian and Ubuntu,
+`containers-common` on Fedora and RHEL, `libcontainers-common` on openSUSE. It is a
+dependency, not a recommendation, because the tools fail without `policy.json`.
+
+The epochs sort above the distributions' own packages, so `apt upgrade` and
+`dnf upgrade` keep a tool on these builds once its repository is added. The runtime
+helpers come from the distribution; when they are too old for a release, apt and dnf
+refuse to install it, and an older release still works.
 
 ## Signatures
 
