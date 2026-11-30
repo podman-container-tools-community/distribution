@@ -12,12 +12,19 @@ name: publish
 #
 # Pull requests build with a throwaway key and publish nothing; the smoke test installs
 # the newest and the oldest version of each tool from the new indexes either way.
+#
+# Markdown changes build nothing: a push to main that only changes Markdown does not start
+# the workflow, and in a pull request that only changes Markdown the publish job is
+# skipped, which counts as passed for the required check (a paths filter would leave it
+# pending).
 
 on:
   schedule:
     - cron: "47 */2 * * *"
   push:
     branches: [main]
+    paths-ignore:
+      - "**.md"
   pull_request:
   workflow_dispatch:
     inputs:
@@ -34,7 +41,31 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-26.04
+    outputs:
+      build: ${{ steps.changes.outputs.build }}
+    steps:
+      - id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -o pipefail
+          files="$(gh api "repos/${GH_REPO}/pulls/${PR}/files" --paginate --jq '.[].filename')"
+          if grep -qvE '\.md$' <<<"${files}"; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::only Markdown changed, nothing to build"
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          fi
+
   publish:
+    needs: changes
+    if: >-
+      !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.build == 'true')
     runs-on: ubuntu-26.04
     permissions:
       contents: write # apt-<tool> releases, gh-pages
