@@ -124,7 +124,9 @@ jobs:
         run: hack/build.sh site apt
 
       - name: Smoke test
+        # apt/ holds only the tools whose releases changed; it is empty when none did.
         run: |
+          shopt -s nullglob
           for dir in apt/*/; do
             hack/smoke-test.sh site apt "${RUNNER_TEMP}/signing-key.asc" "$(basename "${dir}")"
           done
@@ -135,6 +137,7 @@ jobs:
       - name: Upload APT indexes
         if: env.PUBLISH == 'true'
         run: |
+          shopt -s nullglob
           for dir in apt/*/; do
             tool="$(basename "${dir}")"
             if ! gh release view "apt-${tool}" >/dev/null 2>&1; then
