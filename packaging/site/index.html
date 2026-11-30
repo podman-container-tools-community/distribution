@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>podman-container-tools-community packages</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  pre { background: rgba(127, 127, 127, 0.12); padding: 0.75rem; overflow-x: auto; }
+  code { font-size: 0.95em; }
+</style>
+</head>
+<body>
+<h1>APT and RPM repositories</h1>
+<p>Community builds of
+<a href="https://github.com/podman-container-tools-community/skopeo">skopeo</a>,
+<a href="https://github.com/podman-container-tools-community/buildah">buildah</a> and
+<a href="https://github.com/podman-container-tools-community/podman">podman</a>.
+Every release stays installable. Replace <code>skopeo</code> with <code>buildah</code> or
+<code>podman</code> for the others.</p>
+
+<h2>apt (Debian 12, Ubuntu 22.04 and later)</h2>
+<pre><code>curl -fsSL https://podman-container-tools-community.github.io/distribution/apt/skopeo.sources |
+  sudo tee /etc/apt/sources.list.d/skopeo.sources
+sudo apt update
+sudo apt install skopeo</code></pre>
+
+<h2>dnf (Fedora, RHEL and rebuilds)</h2>
+<pre><code>sudo curl -fsSL -o /etc/yum.repos.d/skopeo.repo \
+  https://podman-container-tools-community.github.io/distribution/rpm/skopeo.repo
+sudo dnf install skopeo</code></pre>
+
+<p>Signing key: <a href="gpg.asc">gpg.asc</a>, fingerprint
+<code>59E1 335F 8162 F5DF FE1D 4DA9 7243 E2C2 DA62 80BC</code>.
+zypper is not supported. Details, older releases and openSUSE:
+<a href="https://github.com/podman-container-tools-community/distribution#readme">README</a>.</p>
+</body>
+</html>
