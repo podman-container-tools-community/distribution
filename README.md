@@ -37,20 +37,20 @@ sudo apt install podman
 An older release: `apt list -a podman` shows all versions,
 `sudo apt install --allow-downgrades podman=<version>` installs one.
 
-## Fedora
-
-```sh
-sudo dnf config-manager addrepo \
-  --from-repofile=https://podman-container-tools-community.github.io/distribution/rpm/podman.repo
-sudo dnf install podman
-```
-
 ## RHEL, CentOS Stream, AlmaLinux and Rocky Linux
 
 ```sh
 sudo dnf -y install dnf-plugins-core
 sudo dnf config-manager \
   --add-repo https://podman-container-tools-community.github.io/distribution/rpm/podman.repo
+sudo dnf install podman
+```
+
+## Fedora
+
+```sh
+sudo dnf config-manager addrepo \
+  --from-repofile=https://podman-container-tools-community.github.io/distribution/rpm/podman.repo
 sudo dnf install podman
 ```
 
