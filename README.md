@@ -13,6 +13,27 @@ release lists in its signed `checksums.txt`.
 Each tool has its own repository, so adding the one for skopeo does not replace the
 distribution's podman.
 
+## Quick install
+
+Debian 12+, Ubuntu 22.04+:
+
+```sh
+curl -fsSL https://podman-container-tools-community.github.io/distribution/apt/podman.sources |
+  sudo tee /etc/apt/sources.list.d/podman.sources
+sudo apt update && sudo apt install podman
+```
+
+Fedora, RHEL, CentOS Stream, AlmaLinux, Rocky Linux:
+
+```sh
+sudo curl -fsSL -o /etc/yum.repos.d/podman.repo \
+  https://podman-container-tools-community.github.io/distribution/rpm/podman.repo
+sudo dnf install podman
+```
+
+Replace `podman` with `skopeo` or `buildah` for the other tools. The sections below cover
+older releases, switching back and openSUSE.
+
 ## apt (Debian, Ubuntu)
 
 Needs apt 2.3.10 or newer (Debian 12, Ubuntu 22.04 and later) for the key inside the
