@@ -48,28 +48,26 @@ sudo dnf install podman
 An older release: `dnf list --showduplicates podman` shows all versions,
 `sudo dnf install podman-<version>` installs one.
 
-## openSUSE and other rpm distributions
-
-zypper cannot use the repository. Download the `.rpm` for your architecture from the
-tool's release ([skopeo](https://github.com/podman-container-tools-community/skopeo/releases),
-[buildah](https://github.com/podman-container-tools-community/buildah/releases),
-[podman](https://github.com/podman-container-tools-community/podman/releases)), check it
-and install it:
+## openSUSE
 
 ```sh
-sudo rpm --import https://podman-container-tools-community.github.io/distribution/gpg.asc
-rpm -K podman-<version>.x86_64.rpm   # has to report "signatures OK"
-sudo zypper install ./podman-<version>.x86_64.rpm
+sudo zypper addrepo \
+  https://podman-container-tools-community.github.io/distribution/rpm/podman.repo
+sudo zypper install podman
 ```
 
-Nothing updates a package installed this way. On openSUSE this works from the next
-release of each tool on; older releases require `containers-common`, which openSUSE does
-not have.
+zypper reads the index from GitHub Pages and downloads the packages from the tool's
+GitHub releases. The packages install on openSUSE from the next release of each tool on;
+older releases require `containers-common`, which openSUSE does not have
+(openSUSE's package is `libcontainers-common`).
+
+An older release: `zypper search -s podman` shows all versions,
+`sudo zypper install --oldpackage podman=<version>` installs one.
 
 ## Good to know
 
 - Once a repository is added, upgrades keep the tool on these builds: with apt through
-  the packages' epoch, with dnf through the repository's `priority=10`.
+  the packages' epoch, with dnf and zypper through the repository's `priority=10`.
 - Runtime helpers such as `netavark`, `conmon` and `passt` come from your distribution.
   Podman 6 needs netavark 2.0; on Debian 13 install Podman 5:
   `sudo apt install podman=6:5.8.11`. buildah and podman don't install on Ubuntu 22.04,

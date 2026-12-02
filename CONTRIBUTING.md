@@ -116,10 +116,12 @@ describes the layout of the site and how apt and dnf find the packages. In short
   `.repo` file sets `priority=10` (dnf's default is 99): RHEL and its rebuilds ship
   skopeo with epoch 3 and, on EL10, podman with epoch 7, above ours, so without it dnf
   keeps or installs the distribution's package.
-- **openSUSE is not supported.** zypper ignores `xml:base`, and it does not move on to
-  the second entry of the mirror list (github.com) after the 404 on Pages either: tested
-  with release-pkg-index v1.0.1 on openSUSE Leap 15.6 (zypper 1.14.94) and Tumbleweed
-  (zypper 1.14.102), December 2026.
+- **zypper** ignores `xml:base`, gets a 404 on Pages and takes the mirror list's second
+  entry, `https://github.com/podman-container-tools-community/`, which leads to the same
+  release download. Tested on openSUSE Leap 15.6 and Tumbleweed. Releases before the
+  dependency `(containers-common or libcontainers-common)` don't install on openSUSE,
+  so the smoke test doesn't run zypper yet; add `docker.io/opensuse/tumbleweed` to
+  `smoke-test-rpm-images` once every tool has such a release.
 - **State.** The `gh-pages` branch is both the site and the state: `state/<tool>.txt`
   lists the release assets the tool's indices were built from, and per-release caches
   keep the metadata of each release. A run downloads only the packages of new or changed
