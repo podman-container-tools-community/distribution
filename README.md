@@ -14,25 +14,16 @@ in place of `podman` for the others.
 Debian 12, Ubuntu 22.04 and later:
 
 ```sh
-# Add the signing key:
 sudo apt update
 sudo apt install ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://podman-container-tools-community.github.io/distribution/gpg.asc \
-  -o /etc/apt/keyrings/podman-container-tools-community.asc
-sudo chmod a+r /etc/apt/keyrings/podman-container-tools-community.asc
-
-# Add the repository to apt sources:
-sudo tee /etc/apt/sources.list.d/podman.sources <<EOF
-Types: deb
-URIs: https://github.com/podman-container-tools-community/
-Suites: distribution/releases/download/apt-podman/
-Signed-By: /etc/apt/keyrings/podman-container-tools-community.asc
-EOF
-
+curl -fsSL https://podman-container-tools-community.github.io/distribution/apt/podman.sources |
+  sudo tee /etc/apt/sources.list.d/podman.sources
 sudo apt update
 sudo apt install podman
 ```
+
+The `.sources` file carries the signing key. apt reads the index from GitHub Pages and
+downloads the packages from the tool's GitHub releases.
 
 An older release: `apt list -a podman` shows all versions,
 `sudo apt install --allow-downgrades podman=<version>` installs one.
@@ -87,6 +78,10 @@ not have.
   `sudo apt update` and `sudo apt install --allow-downgrades podman=<version>`, or
   `sudo dnf distro-sync podman`.
 - New releases show up here within about two hours.
+- Set up before December 2026? The apt setup changed: replace
+  `/etc/apt/sources.list.d/podman.sources` with the file above and remove
+  `/etc/apt/keyrings/podman-container-tools-community.asc`. The old one no longer gets
+  new releases. `.repo` files keep working.
 
 ## Signing key
 
