@@ -100,7 +100,7 @@ renovate.json                  action updates
 ### How it works
 
 `publish.yaml` runs the action
-[jkroepke/release-pkg-index](https://github.com/jkroepke/release-pkg-index); its README
+[jkroepke/release-pkg-index](https://github.com/jkroepke/release-pkg-index); its `README.md`
 describes the layout of the site and how apt and dnf find the packages. In short:
 
 - **Release list.** The published releases with a `vX.Y.Z` tag of each tool, with their
