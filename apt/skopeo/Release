@@ -1,0 +1,18 @@
+Acquire-By-Hash: yes
+Architectures: amd64 arm64
+Date: Wed, 02 Dec 2026 21:10:26 +0000
+Description: skopeo from podman-container-tools-community/skopeo
+Label: skopeo
+Origin: podman-container-tools-community
+MD5Sum:
+ e131388a9a8d6b75e04d2ce2b02f4d6b            71074 Packages
+ 476971fb15dc03f3e51ded5b56982a33            13496 Packages.xz
+SHA1:
+ 7e97db92157a886c501af9673d76270f394191dc            71074 Packages
+ 04c2559c96276e150b2453c066d7a10407a70c1e            13496 Packages.xz
+SHA256:
+ 12a1dfc2d804cf2f9c635b3f693acc3d6315949a909be6ca175e82cb81d69f7d            71074 Packages
+ 807c1f84f19d0309a148e5e98aa40cd6b13284026838fdec79a168e8879cb8dc            13496 Packages.xz
+SHA512:
+ 39245fd63e7a0084a2f7e03f559f14a0dc43371c63f923c44f08b7a18bf91501a703b162b698a8ca86a5fe2e8232b3141a5853b6509a87d70161b7e8c577d351            71074 Packages
+ 55e606c4d087d8f2d049ca3ea4d9f11648ee0e544a78311a0619077d44d67cb3e1ad39a2ddc0b36753f6af8775293d1bc409bea572cf8eb934992d9a3d04d48d            13496 Packages.xz

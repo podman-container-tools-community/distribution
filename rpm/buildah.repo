@@ -1,8 +1,9 @@
 [podman-container-tools-community-buildah]
 name=buildah from podman-container-tools-community
-baseurl=https://podman-container-tools-community.github.io/distribution/rpm/buildah/
+mirrorlist=https://podman-container-tools-community.github.io/distribution/rpm/buildah/mirrorlist
 enabled=1
 gpgcheck=1
 repo_gpgcheck=1
+skip_if_unavailable=1
 gpgkey=https://podman-container-tools-community.github.io/distribution/gpg.asc
 priority=10

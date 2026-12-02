@@ -1,0 +1,18 @@
+Acquire-By-Hash: yes
+Architectures: amd64 arm64
+Date: Wed, 02 Dec 2026 21:19:19 +0000
+Description: podman from podman-container-tools-community/podman
+Label: podman
+Origin: podman-container-tools-community
+MD5Sum:
+ 0a1f490e88c78bf7be00dc553b271136            76092 Packages
+ 91afe084e3f93b82c6fe10fb0ae82b80            12100 Packages.xz
+SHA1:
+ 31d963eeab12ea15bf59fbb5896ed87f3b990404            76092 Packages
+ e71f02f23ef96289a52b8badf515805823a07d07            12100 Packages.xz
+SHA256:
+ fd66d13155c612df9a2a0b2e88873172ea0c2fe578142090f035629a0832efb5            76092 Packages
+ 97fdfab887fc3b9d518aff7b62f71a6eaa6d0f3e9a60a2f3866206f7b9bc3291            12100 Packages.xz
+SHA512:
+ 91ea9a0622d1c594791322854bbe9753403751ea6169c9dea6cf0ef28a0b991e18666cf718bd8174b067af4c5cc9097b6e2ff6091039c39a7850beca7f1c9e39            76092 Packages
+ e706a1715884fd0b6cc19752097ec09dbf3705e5b4cf3a64b0c9e14173ff40fe8ed2a1ed2a6189b4cf5da39833526129669fe6d130d673b5b522f8df446f181d            12100 Packages.xz

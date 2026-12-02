@@ -1,0 +1,37 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Acquire-By-Hash: yes
+Architectures: amd64 arm64
+Date: Wed, 02 Dec 2026 21:14:26 +0000
+Description: buildah from podman-container-tools-community/buildah
+Label: buildah
+Origin: podman-container-tools-community
+MD5Sum:
+ 2477925ff385b9f6d25365d0e1d3729c           216948 Packages
+ cf480b5278b19e3c357fab3c9da5e923            36804 Packages.xz
+SHA1:
+ 01d145870fbf560aa047380f6cfb9b5f063746e2           216948 Packages
+ 5443b805e9e36ef3505d9c3122d4971d4f0db382            36804 Packages.xz
+SHA256:
+ 1e2f14c4715230ac8cd878f6eeabb145374ee7b2b0ffe7c302665979a817a4b2           216948 Packages
+ f34e69f7a0632b14ffbf59d444b84083b7ae74c3b64973912f01512228e2b8ca            36804 Packages.xz
+SHA512:
+ 15241373c01f33dabf672252398ea1408812f61207be21c3d6968b7f3021bfb84ccbac750419aa1ba1afc19cb7cae2aecb0db7d9f06ac07ae80cbfcfb20db3f5           216948 Packages
+ 1a9387b100f9058e1c5519617ca727703cd8e5d3720ca4482568b1f13146799d183ee6c9041927bac8abf29391725f97f5c9a423ed8ce30d68a190b276ee6760            36804 Packages.xz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEWeEzX4Fi9d/+HU2pckPiwtpigLwFAmsQijIACgkQckPiwtpi
+gLw1OQ/+P050gRB1slJtEplRHALtmg0qYQxzizEO2s3/6A7teRgRomq0pLG6Spqz
+Mz1VB65rz9/AW5dechiU7eMyu12tqHccfZfLYa8wztzSpDhgM1t9UuSi5cvy3HvQ
+zNyDmV7LnzamIgX+72Yh3GZSaafA3y9K1ewNIFPHdQ5TzqFhz0eRuqJzJX96EAk9
+2cyY5al72hC4JhIbamD/7344DuJyVDdgYHTAwV+AU2bkMZmOxsBTMvuuRzqioevZ
+/95RLIjeEdJX3+pNZjjxFH5gUX/aUOpTpY91S5pr2t/lXwn9HVQbTEDpb+iz17j0
+qs2GPmCtUJmdhgMrvvz94mZPpyMIKFE2Xqzr6k/6Mvkag32AZDJgAPEIzn72sD3D
+7Vu0tiZZT3neNrPUS3Pr6hD3Poe0c8MGBvNyHmL+CtPA1jO4CLXw/xZFbppc2FA7
+MjR/vHo2Es5WiQvYhpgXFGgrLxycW6o09NTdbR0rQ/Mrq7PPs6z1tZdctU0i+cum
+87viIM24JB6qWIpfZWGomYDTvJ0KCeK/Xblsff75qqOvRbemS3ETDqT6ZFlfhFjZ
+kLHU5dxzYo7BvINvDAnQbKx/t5CASe5Scf/31f6EIKWu70I+0u5/YnF6n9qc8F/c
+9Rh7sQS8nCfsXRzFxXzIxMCuE/e0J1Y4cGx7SjZmFGbWynlDMpY=
+=4xSn
+-----END PGP SIGNATURE-----
