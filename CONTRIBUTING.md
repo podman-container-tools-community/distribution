@@ -1,8 +1,9 @@
 # Contributing
 
 Thanks for helping out! This repository publishes the APT and RPM repositories for the
-community builds of skopeo, buildah and podman. It holds index-building scripts and a
-workflow only. Problems with a package itself, such as its contents or dependencies, belong
+community builds of skopeo, buildah and podman. It holds a workflow and the static files
+of the site only; [release-pkg-index](https://github.com/jkroepke/release-pkg-index)
+builds the indices. Problems with a package itself, such as its contents or dependencies, belong
 in the tool's repository:
 [skopeo](https://github.com/podman-container-tools-community/skopeo/issues),
 [buildah](https://github.com/podman-container-tools-community/buildah/issues) or
@@ -44,8 +45,8 @@ them. [Build and test locally](#build-and-test-locally) has the commands.
   in the secrets `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`, here and in the tool
   repositories. Only runs on `main` sign with it and publish;
   pull requests use a throwaway key.
-- Never delete or rename an `apt-<tool>` release or move `rpm/<tool>/` on `gh-pages`:
-  users' sources point at them. The setup commands in the tool repositories' `README.md`
+- Never rename or move `apt/<tool>/`, `apt/<tool>.sources`, `rpm/<tool>/` or
+  `rpm/<tool>.repo` on `gh-pages`: users' sources point at them. The setup commands in the tool repositories' `README.md`
   point here; keep them in sync when URLs change.
 - Keep `README.md` user-facing. Everything for contributors, the rules as well as how
   the indices are built and tested, belongs in this file. `AGENTS.md` only points here
@@ -88,72 +89,75 @@ is closed.
 ### Layout
 
 ```
-hack/build.sh                  builds the APT index and the RPM repository of every tool
-hack/smoke-test.sh             installs the newest and the oldest release from the new indices
-packaging/gpg.asc              public key of the packages and indices (authoritative copy)
-packaging/site/                static files of the Pages site (index.html)
 .github/workflows/publish.yaml schedule, main and pull requests: build, test, publish
 .github/workflows/lint.yaml    pull requests: super-linter
 .github/linters/               actionlint and zizmor configuration for super-linter
+packaging/gpg.asc              public key of the packages and indices (authoritative copy)
+packaging/site/                static files of the Pages site (index.html)
 renovate.json                  action updates
 ```
 
 ### How it works
 
-- **Release list.** `hack/build.sh` reads the published releases with a `vX.Y.Z` tag of
-  each tool from the GitHub API, with their `.deb` and `.rpm` assets.
-- **APT.** For every release, `apt-ftparchive packages` writes the stanzas of its two
-  `.deb` files, with `Filename` rewritten to `<tool>/releases/download/<tag>/<file>.deb`.
-  The index is the stanzas of all releases. The tool releases carry no apt index of
-  their own. apt reads it
-  as a flat repository with URI `https://github.com/<owner>/` and suite
-  `distribution/releases/download/apt-<tool>/`. In a flat repository, `Filename` is
-  relative to the URI, not to the suite, so apt fetches the tool's release asset. The
-  `Release` file's `Suite` is set to the suite path; without it apt warns about a
-  conflicting distribution. The index goes to the release `apt-<tool>` of this
-  repository, because only github.com can serve both the index and, through the same
-  URI, the packages. GitHub Pages cannot redirect.
-- **RPM.** For every release, `createrepo_c --baseurl <release download URL>` writes the
-  metadata of its two RPMs, with `xml:base` on each package. `mergerepo_c --all` merges
-  them into `rpm/<tool>/repodata` and keeps `xml:base`. dnf 4 and dnf 5 download from
-  `xml:base`; zypper ignores it (tested on openSUSE Tumbleweed), so openSUSE is not
-  supported. `repomd.xml.asc` is the detached signature for `repo_gpgcheck`.
-  The `.repo` file sets `priority=10` (dnf's default is 99): RHEL and its rebuilds ship
+`publish.yaml` runs the action
+[jkroepke/release-pkg-index](https://github.com/jkroepke/release-pkg-index); its `README.md`
+describes the layout of the site and how apt and dnf find the packages. In short:
+
+- **Release list.** The published releases with a `vX.Y.Z` tag of each tool, with their
+  `.deb` and `.rpm` assets.
+- **APT.** A flat repository per tool under `apt/<tool>/` on GitHub Pages. Its
+  `Filename` entries are relative to `https://github.com/podman-container-tools-community/`.
+  `apt/<tool>.sources` uses apt's `mirror+` method: `apt/<tool>/mirrors.txt` lists Pages
+  for the index files and github.com for the packages, so apt downloads each `.deb` from
+  the tool's release. The `.sources` file carries the key inline (apt 2.3 or newer).
+- **RPM.** `rpm/<tool>/` holds the merged metadata; every package carries an `xml:base`
+  of its release download URL, which dnf 4 and dnf 5 follow. `rpm/<tool>.repo` refers to
+  a mirror list that points at a snapshot of one build's metadata and signature. The
+  `.repo` file sets `priority=10` (dnf's default is 99): RHEL and its rebuilds ship
   skopeo with epoch 3 and, on EL10, podman with epoch 7, above ours, so without it dnf
   keeps or installs the distribution's package.
+- **zypper** ignores `xml:base`, gets a 404 on Pages and takes the mirror list's second
+  entry, `https://github.com/podman-container-tools-community/`, which leads to the same
+  release download. Tested on openSUSE Leap 15.6 and Tumbleweed. Releases before the
+  dependency `(containers-common or libcontainers-common)` don't install on openSUSE,
+  so the smoke test doesn't run zypper yet; add `docker.io/opensuse/tumbleweed` to
+  `smoke-test-rpm-images` once every tool has such a release.
 - **State.** The `gh-pages` branch is both the site and the state: `state/<tool>.txt`
-  lists the release assets (tag, name, asset ID) the tool's indices were built from,
-  `rpm/<tool>/releases/<tag>/` keeps the metadata of each release and
-  `apt/<tool>/<tag>.Packages` the stanzas of each release. A run downloads only the
-  packages of new releases and skips a tool whose list did not change. A re-uploaded asset gets
-  a new ID and so triggers a rebuild. Deleting `gh-pages` makes the next run rebuild
-  everything; that downloads every package once, about 12 GB.
-- **Order.** `publish.yaml` uploads the APT index before it pushes `gh-pages`. If the
-  upload fails, the state stays old and the next run tries again. `Packages` goes up
-  before `InRelease`, so apt does not see hashes of files that are not there yet. There
-  is still a short window in which `InRelease` is old and `Packages` new, and an
-  `apt update` then fails until the next try. GitHub releases have no atomic multi-file
-  upload.
+  lists the release assets the tool's indices were built from, and per-release caches
+  keep the metadata of each release. A run downloads only the packages of new or changed
+  releases and skips a tool whose releases did not change. `force` drops the caches and
+  downloads every package once, about 12 GB.
+- **Publishing.** The action commits to `gh-pages` through the GitHub API, so the commits
+  are signed by GitHub. Index files are named by their hash and the last three builds
+  stay, so a client that gets a cached file from GitHub Pages never sees a mismatched
+  index.
 - **Signing.** The key in `packaging/gpg.asc` (secrets `GPG_PRIVATE_KEY` and
-  `GPG_PASSPHRASE`), the same one the tool repositories sign their packages with. Pull requests sign with a throwaway key made in the run, so the
-  signing and verification steps run too; nothing is published.
-- **Tests.** `hack/smoke-test.sh` runs a local server that serves the new site and the new
-  APT index under the paths of the real hosts and redirects everything else to
-  github.com. Debian and Fedora containers install the newest release, then the oldest
-  one, from the real release assets.
+  `GPG_PASSPHRASE`), the same one the tool repositories sign their packages with. Pull
+  requests sign with a throwaway key made in the run, so the signing and verification
+  steps run too; nothing is published, and the secrets are not passed to the action.
+- **Tests.** Before publishing, the action installs the newest installable and the oldest
+  release of every rebuilt tool in Debian 13 and Fedora 43 containers, from the new
+  indices served locally and the real release assets.
 
 ### Build and test locally
 
-Needs `apt-ftparchive` (apt-utils), `createrepo_c`, `mergerepo_c`, `jq`, `gpg` and Docker.
+Clone [release-pkg-index](https://github.com/jkroepke/release-pkg-index) and follow its
+`CONTRIBUTING.md`; `scripts/build.sh` and `scripts/smoke-test.sh` take the repositories
+in `REPOSITORIES`, for example:
 
 ```sh
 mkdir site
-TOOLS=skopeo hack/build.sh site apt                      # unsigned
-GPG_FINGERPRINT=<fingerprint> TOOLS=skopeo hack/build.sh site apt  # signed with a local key
-hack/smoke-test.sh site apt <public key of that key> skopeo
+GITHUB_REPOSITORY=podman-container-tools-community/distribution \
+  REPOSITORIES=podman-container-tools-community/skopeo MIN_VERSION=v1.25.0 \
+  FORMATS="apt rpm" RPM_PRIORITY=10 PUBLIC_KEY=packaging/gpg.asc \
+  ../release-pkg-index/scripts/build.sh site
+GITHUB_REPOSITORY=podman-container-tools-community/distribution \
+  ../release-pkg-index/scripts/smoke-test.sh site skopeo
 ```
 
-Without `GITHUB_TOKEN`, the GitHub API allows 60 requests an hour, enough for a few runs.
+Without `GPG_FINGERPRINT` the indices are unsigned, and apt and dnf refuse them; set it
+to a local key and use a public key file that holds it and `packaging/gpg.asc`. Without
+`GITHUB_TOKEN`, the GitHub API allows 60 requests an hour.
 
 ## Code of Conduct
 

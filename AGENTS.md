@@ -1,7 +1,7 @@
 # AGENTS.md
 
 This repository publishes the APT and RPM repositories for the community builds of
-skopeo, buildah and podman. It holds index-building scripts and a workflow only.
+skopeo, buildah and podman. It holds a workflow and the static files of the site only.
 
 Humans and agents follow the same rules. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before
 making any change and follow it, in particular:

@@ -14,25 +14,16 @@ in place of `podman` for the others.
 Debian 12, Ubuntu 22.04 and later:
 
 ```sh
-# Add the signing key:
 sudo apt update
 sudo apt install ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://podman-container-tools-community.github.io/distribution/gpg.asc \
-  -o /etc/apt/keyrings/podman-container-tools-community.asc
-sudo chmod a+r /etc/apt/keyrings/podman-container-tools-community.asc
-
-# Add the repository to apt sources:
-sudo tee /etc/apt/sources.list.d/podman.sources <<EOF
-Types: deb
-URIs: https://github.com/podman-container-tools-community/
-Suites: distribution/releases/download/apt-podman/
-Signed-By: /etc/apt/keyrings/podman-container-tools-community.asc
-EOF
-
+curl -fsSL https://podman-container-tools-community.github.io/distribution/apt/podman.sources |
+  sudo tee /etc/apt/sources.list.d/podman.sources
 sudo apt update
 sudo apt install podman
 ```
+
+The `.sources` file carries the signing key. apt reads the index from GitHub Pages and
+downloads the packages from the tool's GitHub releases.
 
 An older release: `apt list -a podman` shows all versions,
 `sudo apt install --allow-downgrades podman=<version>` installs one.
@@ -57,28 +48,26 @@ sudo dnf install podman
 An older release: `dnf list --showduplicates podman` shows all versions,
 `sudo dnf install podman-<version>` installs one.
 
-## openSUSE and other rpm distributions
-
-zypper cannot use the repository. Download the `.rpm` for your architecture from the
-tool's release ([skopeo](https://github.com/podman-container-tools-community/skopeo/releases),
-[buildah](https://github.com/podman-container-tools-community/buildah/releases),
-[podman](https://github.com/podman-container-tools-community/podman/releases)), check it
-and install it:
+## openSUSE
 
 ```sh
-sudo rpm --import https://podman-container-tools-community.github.io/distribution/gpg.asc
-rpm -K podman-<version>.x86_64.rpm   # has to report "signatures OK"
-sudo zypper install ./podman-<version>.x86_64.rpm
+sudo zypper addrepo \
+  https://podman-container-tools-community.github.io/distribution/rpm/podman.repo
+sudo zypper install podman
 ```
 
-Nothing updates a package installed this way. On openSUSE this works from the next
-release of each tool on; older releases require `containers-common`, which openSUSE does
-not have.
+zypper reads the index from GitHub Pages and downloads the packages from the tool's
+GitHub releases. The packages install on openSUSE from the next release of each tool on;
+older releases require `containers-common`, which openSUSE does not have
+(openSUSE's package is `libcontainers-common`).
+
+An older release: `zypper search -s podman` shows all versions,
+`sudo zypper install --oldpackage podman=<version>` installs one.
 
 ## Good to know
 
 - Once a repository is added, upgrades keep the tool on these builds: with apt through
-  the packages' epoch, with dnf through the repository's `priority=10`.
+  the packages' epoch, with dnf and zypper through the repository's `priority=10`.
 - Runtime helpers such as `netavark`, `conmon` and `passt` come from your distribution.
   Podman 6 needs netavark 2.0; on Debian 13 install Podman 5:
   `sudo apt install podman=6:5.8.11`. buildah and podman don't install on Ubuntu 22.04,
@@ -87,6 +76,10 @@ not have.
   `sudo apt update` and `sudo apt install --allow-downgrades podman=<version>`, or
   `sudo dnf distro-sync podman`.
 - New releases show up here within about two hours.
+- Set up before December 2026? The apt setup changed: replace
+  `/etc/apt/sources.list.d/podman.sources` with the file above and remove
+  `/etc/apt/keyrings/podman-container-tools-community.asc`. The old one no longer gets
+  new releases. `.repo` files keep working.
 
 ## Signing key
 
