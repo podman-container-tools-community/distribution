@@ -75,7 +75,7 @@ An older release: `zypper search -s podman` shows all versions,
 - Back to your distribution's package: remove the `.sources` or `.repo` file, then run
   `sudo apt update` and `sudo apt install --allow-downgrades podman=<version>`, or
   `sudo dnf distro-sync podman`.
-- New releases show up here within about two hours.
+- New releases show up here a few minutes after they are published in the tool repository.
 - Set up before December 2026? The apt setup changed: replace
   `/etc/apt/sources.list.d/podman.sources` with the file above and remove
   `/etc/apt/keyrings/podman-container-tools-community.asc`. The old one no longer gets

@@ -6,8 +6,10 @@ name: publish
 # repositories' releases.
 #
 # gh-pages also holds the state between runs, so a run only downloads the packages of new
-# releases and skips tools without changes. The schedule picks up new releases of the
-# tool repositories; workflow_dispatch with force rebuilds every index.
+# releases and skips tools without changes. The release.yaml of each tool repository
+# starts this workflow (workflow_dispatch) after it publishes a release; the schedule is
+# the fallback, as GitHub runs it only about once a day. workflow_dispatch with force
+# rebuilds every index.
 #
 # Pull requests build with a throwaway key and publish nothing; the smoke test installs
 # the newest and the oldest version of each tool from the new indices either way.
