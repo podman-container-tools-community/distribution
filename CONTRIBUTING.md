@@ -108,7 +108,7 @@ describes the layout of the site and how apt and dnf find the packages. In short
   organization's GitHub App, so new packages are in the indices within minutes. The
   schedule (every two hours, which GitHub runs about once a day) is the fallback for a
   failed dispatch. Runs don't overlap: GitHub keeps one waiting run and cancels older
-  waiting ones, which is fine because every run indexes all releases.
+  waiting ones, which is fine because every run builds the indices of all releases.
 - **Release list.** The published releases with a `vX.Y.Z` tag of each tool, with their
   `.deb` and `.rpm` assets.
 - **APT.** A flat repository per tool under `apt/<tool>/` on GitHub Pages. Its
