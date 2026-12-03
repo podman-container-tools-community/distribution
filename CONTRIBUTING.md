@@ -89,7 +89,7 @@ is closed.
 ### Layout
 
 ```
-.github/workflows/publish.yaml schedule, main and pull requests: build, test, publish
+.github/workflows/publish.yaml tool releases, schedule, main and pull requests: build, test, publish
 .github/workflows/lint.yaml    pull requests: super-linter
 .github/linters/               actionlint and zizmor configuration for super-linter
 packaging/gpg.asc              public key of the packages and indices (authoritative copy)
@@ -103,6 +103,12 @@ renovate.json                  action updates
 [jkroepke/release-pkg-index](https://github.com/jkroepke/release-pkg-index); its `README.md`
 describes the layout of the site and how apt and dnf find the packages. In short:
 
+- **Triggers.** The `release.yaml` of each tool repository starts `publish.yaml` here
+  (`workflow_dispatch` on `main`) right after it publishes a release, with a token of the
+  organization's GitHub App, so new packages are in the indices within minutes. The
+  schedule (every two hours, which GitHub runs about once a day) is the fallback for a
+  failed dispatch. Runs don't overlap: GitHub keeps one waiting run and cancels older
+  waiting ones, which is fine because every run builds the indices of all releases.
 - **Release list.** The published releases with a `vX.Y.Z` tag of each tool, with their
   `.deb` and `.rpm` assets.
 - **APT.** A flat repository per tool under `apt/<tool>/` on GitHub Pages. Its
