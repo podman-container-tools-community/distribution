@@ -81,7 +81,7 @@ jobs:
           persist-credentials: false
 
       - name: Build and test the package indices
-        uses: ./.github/actions/index
+        uses: $/.github/actions/index
 
   # main: the same build and tests, then the push to gh-pages. Only this job gets the
   # signing key and a token that can write.
@@ -96,7 +96,7 @@ jobs:
           persist-credentials: false
 
       - name: Build, test and publish the package indices
-        uses: ./.github/actions/index
+        uses: $/.github/actions/index
         with:
           publish: true
           force: ${{ inputs.force || false }}
