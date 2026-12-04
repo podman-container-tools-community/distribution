@@ -1,0 +1,39 @@
+name: Build the package indices
+description: >-
+  Builds and tests the APT and RPM indices with jkroepke/release-pkg-index, the same way
+  for pull requests and for main, and publishes them when asked to. The publish workflow
+  calls it from two jobs, so that only the job that publishes holds a token that can
+  write.
+
+inputs:
+  publish:
+    description: true pushes the gh-pages branch; false builds and tests with a throwaway key.
+    default: "false"
+  force:
+    description: Rebuild every index and download every package again.
+    default: "false"
+  gpg-private-key:
+    description: Armored private key that signs the indices. Needed when publishing.
+    default: ""
+  gpg-passphrase:
+    description: Passphrase of gpg-private-key.
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: jkroepke/release-pkg-index@ba7a66cc42c3e5ccc8801e1c185d51c2c0aad1bf # v1.0.1
+      with:
+        repositories: |
+          podman-container-tools-community/skopeo
+          podman-container-tools-community/buildah
+          podman-container-tools-community/podman
+        formats: apt rpm
+        rpm-priority: "10"
+        site-files: packaging/site
+        public-key-file: packaging/gpg.asc
+        publish: ${{ inputs.publish }}
+        force: ${{ inputs.force }}
+        gpg-private-key: ${{ inputs.gpg-private-key }}
+        gpg-passphrase: ${{ inputs.gpg-passphrase }}
+        gpg-fingerprint: 59E1335F8162F5DFFE1D4DA97243E2C2DA6280BC

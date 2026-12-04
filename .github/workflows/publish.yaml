@@ -11,8 +11,10 @@ name: publish
 # the fallback, as GitHub runs it only about once a day. workflow_dispatch with force
 # rebuilds every index.
 #
-# Pull requests build with a throwaway key and publish nothing; the smoke test installs
-# the newest and the oldest version of each tool from the new indices either way.
+# Pull requests build with a throwaway key and publish nothing (the publish job, with a
+# read-only token); main publishes (the pages job). Both run .github/actions/index, so
+# the smoke test installs the newest and the oldest version of each tool from the new
+# indices either way.
 #
 # Markdown changes build nothing: a push to main that only changes Markdown does not start
 # the workflow, and in a pull request that only changes Markdown the publish job is
@@ -63,35 +65,40 @@ jobs:
             echo "build=false" >> "$GITHUB_OUTPUT"
           fi
 
-  # One job for pull requests and main, because publish is a required check.
+  # Pull requests, and a run started by hand on another branch: builds and tests with a
+  # throwaway key and a token that can only read. The job keeps the name publish, which
+  # is a required check.
   publish:
     needs: changes
     if: >-
-      !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.build == 'true')
+      !cancelled() &&
+      (github.event_name == 'pull_request' && needs.changes.outputs.build == 'true' ||
+      github.event_name != 'pull_request' && github.ref != 'refs/heads/main')
     runs-on: ubuntu-26.04
-    permissions:
-      contents: write # gh-pages
-    env:
-      PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      # The secrets only reach the action in runs that publish.
-      - name: Build, test and publish the package indices
-        uses: jkroepke/release-pkg-index@ba7a66cc42c3e5ccc8801e1c185d51c2c0aad1bf # v1.0.1
+      - name: Build and test the package indices
+        uses: ./.github/actions/index
+
+  # main: the same build and tests, then the push to gh-pages. Only this job gets the
+  # signing key and a token that can write.
+  pages:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write # gh-pages
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repositories: |
-            podman-container-tools-community/skopeo
-            podman-container-tools-community/buildah
-            podman-container-tools-community/podman
-          formats: apt rpm
-          rpm-priority: "10"
-          site-files: packaging/site
-          public-key-file: packaging/gpg.asc
-          publish: ${{ env.PUBLISH }}
+          persist-credentials: false
+
+      - name: Build, test and publish the package indices
+        uses: ./.github/actions/index
+        with:
+          publish: true
           force: ${{ inputs.force || false }}
-          gpg-private-key: ${{ env.PUBLISH == 'true' && secrets.GPG_PRIVATE_KEY || '' }}
-          gpg-passphrase: ${{ env.PUBLISH == 'true' && secrets.GPG_PASSPHRASE || '' }}
-          gpg-fingerprint: 59E1335F8162F5DFFE1D4DA97243E2C2DA6280BC
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: ${{ secrets.GPG_PASSPHRASE }}
