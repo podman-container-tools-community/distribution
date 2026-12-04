@@ -1,10 +1,12 @@
 name: install
 
 # Runs packaging/site/install.sh in a container of each supported distribution against the
-# live repositories on GitHub Pages, installs podman and starts containers on a bridge
-# network: one resolves another by name (aardvark-dns) and reaches the internet
-# (netavark). Runs on pull requests that change the script, weekly (distributions move
-# on) and by hand.
+# live repositories on GitHub Pages, installs podman and buildah, checks its major version and starts
+# containers on a bridge network: one resolves another by name (aardvark-dns) and
+# reaches the internet (netavark), and runs a buildah container. --cgroupns=host gives podman the runner's cgroup tree,
+# as on a real host; in a private cgroup namespace the pids controller is missing.
+# Runs on pull requests that change the script, weekly (distributions move on) and by
+# hand.
 
 on:
   pull_request:
@@ -29,42 +31,49 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image:
-          - docker.io/library/debian:12
-          - docker.io/library/debian:13
-          - docker.io/library/ubuntu:24.04
-          - docker.io/library/ubuntu:26.04
-          - docker.io/library/fedora:43
-          - docker.io/library/fedora:44
-          - quay.io/almalinuxorg/almalinux:9
-          - quay.io/almalinuxorg/almalinux:10
+        include:
+          # podman: the major version apt or dnf installs after install.sh
+          - { image: docker.io/library/debian:12, podman: "6" } # runc
+          - { image: docker.io/library/debian:13, podman: "6" }
+          - { image: docker.io/library/ubuntu:24.04, podman: "6" } # runc
+          - { image: docker.io/library/ubuntu:26.04, podman: "6" }
+          - { image: docker.io/library/fedora:43, podman: "5" } # containers-common 0.67
+          - { image: docker.io/library/fedora:44, podman: "5" } # containers-common 0.67
+          - { image: quay.io/almalinuxorg/almalinux:9, podman: "6" }
+          - { image: quay.io/almalinuxorg/almalinux:10, podman: "6" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Install podman and run a container
+      - name: Install podman and buildah and run containers
         env:
           IMAGE: ${{ matrix.image }}
+          PODMAN: ${{ matrix.podman }}
         run: |
-          docker run --rm --privileged -v "${PWD}/packaging/site/install.sh:/install.sh:ro" \
-            "${IMAGE}" sh -euxc '
+          docker run --rm --privileged --cgroupns=host -e PODMAN \
+            -v "${PWD}/packaging/site/install.sh:/install.sh:ro" "${IMAGE}" sh -euxc '
               if command -v apt-get >/dev/null; then
                 apt-get update -q
                 DEBIAN_FRONTEND=noninteractive apt-get install -y -q ca-certificates curl
               fi
-              sh /install.sh
+              sh </install.sh # like curl | sh: the script on stdin
               if command -v apt-get >/dev/null; then
-                DEBIAN_FRONTEND=noninteractive apt-get install -y -q podman
+                runc=""
+                [ ! -f /etc/containers/containers.conf.d/50-runc.conf ] || runc=runc
+                DEBIAN_FRONTEND=noninteractive apt-get install -y -q podman buildah ${runc}
               else
-                dnf install -y podman
+                dnf install -y podman buildah
               fi
               podman version
+              podman version --format "{{.Client.Version}}" | grep "^${PODMAN}\."
               podman info --format "{{.Host.NetworkBackendInfo}}"
               podman info --format "{{.Host.OCIRuntime.Name}} {{.Host.OCIRuntime.Version}}"
               podman network create test
               podman run -d --rm --network test --name web docker.io/library/alpine:3 sleep 120
               podman run --rm --network test docker.io/library/alpine:3 \
-                sh -c "nslookup web && wget -q -O /dev/null https://github.com"
+                sh -c "nslookup web.dns.podman && wget -q -O /dev/null https://github.com"
               podman stop -t 0 web
+              ctr="$(buildah from docker.io/library/alpine:3)"
+              buildah run "${ctr}" -- true
             '

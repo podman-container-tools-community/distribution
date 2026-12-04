@@ -9,6 +9,11 @@
 #
 # Then install a tool with apt, dnf or zypper, for example `sudo apt install podman`.
 # Running the script again rewrites the same files.
+#
+# The crun of Debian 12 and Ubuntu 24.04 (1.8, 1.14) is too old for these podman and
+# buildah builds ("unknown version specified"), so there the script makes runc the
+# default runtime in /etc/containers/containers.conf.d/; install runc with podman.
+# Fedora 43 and 44 ship containers-common 0.67, so dnf keeps Podman 5 there by itself.
 set -eu
 
 PCTC=https://podman-container-tools-community.github.io/distribution
@@ -41,7 +46,18 @@ setup_apt() {
   for tool in netavark aardvark-dns containers-common; do
     download "${CC}/apt/${tool}.sources" "/etc/apt/sources.list.d/${tool}.sources"
   done
-  apt-get update
+  # shellcheck disable=SC1091 # the distribution's file
+  codename="$(. /etc/os-release && echo "${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}")"
+  case "${codename}" in
+  bookworm | noble)
+    mkdir -p /etc/containers/containers.conf.d
+    printf '# install.sh: crun on %s is too old, use runc\n[engine]\nruntime = "runc"\n' \
+      "${codename}" >/etc/containers/containers.conf.d/50-runc.conf
+    log "wrote /etc/containers/containers.conf.d/50-runc.conf: crun on ${codename} is too old"
+    packages="podman runc"
+    ;;
+  esac
+  apt-get update </dev/null
 }
 
 setup_dnf() {
@@ -51,19 +67,21 @@ setup_dnf() {
   for tool in netavark aardvark-dns; do
     download "${CC}/rpm/${tool}.repo" "/etc/yum.repos.d/${tool}.repo"
   done
-  dnf makecache
+  # -y imports both keys; stdin is the script itself with curl | sh.
+  dnf -y makecache </dev/null
 }
 
 setup_zypper() {
   for tool in skopeo buildah podman; do
     download "${PCTC}/rpm/${tool}.repo" "/etc/zypp/repos.d/${tool}.repo"
   done
-  zypper --gpg-auto-import-keys refresh
+  zypper --non-interactive --gpg-auto-import-keys refresh </dev/null
 }
 
 [ "$(id -u)" -eq 0 ] || die "run as root: curl -fsSL ${PCTC}/install.sh | sudo sh"
 command -v curl >/dev/null || die "curl is missing"
 
+packages=podman
 if command -v apt-get >/dev/null; then
   setup_apt
   manager=apt
@@ -78,4 +96,4 @@ else
 fi
 
 log ""
-log "Done. Install a tool with: sudo ${manager} install podman (or skopeo, buildah)"
+log "Done. Install a tool with: sudo ${manager} install ${packages} (or skopeo, buildah)"
