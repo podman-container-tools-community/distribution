@@ -20,6 +20,13 @@
 Every release stays installable. Replace <code>skopeo</code> with <code>buildah</code> or
 <code>podman</code> for the others.</p>
 
+<h2>Quick setup</h2>
+<p>Adds all three repositories and, for Podman 6, the
+<a href="https://containers-community.github.io/distribution/">containers-community</a>
+ones for netavark, aardvark-dns and containers-common:</p>
+<pre><code>curl -fsSL https://podman-container-tools-community.github.io/distribution/install.sh | sudo sh
+sudo apt install podman   # or dnf, zypper</code></pre>
+
 <h2>apt (Debian 12, Ubuntu 22.04 and later)</h2>
 <pre><code>curl -fsSL https://podman-container-tools-community.github.io/distribution/apt/skopeo.sources |
   sudo tee /etc/apt/sources.list.d/skopeo.sources
@@ -38,7 +45,8 @@ sudo zypper install skopeo</code></pre>
 
 <p>Signing key: <a href="gpg.asc">gpg.asc</a>, fingerprint
 <code>59E1 335F 8162 F5DF FE1D 4DA9 7243 E2C2 DA62 80BC</code>; the <code>.sources</code>
-file carries it. Details and older releases:
+file carries it. containers-community signs with its own key. Details, Podman 6 and older
+releases:
 <a href="https://github.com/podman-container-tools-community/distribution#readme">README</a>.</p>
 </body>
 </html>
