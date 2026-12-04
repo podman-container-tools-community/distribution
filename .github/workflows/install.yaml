@@ -40,7 +40,7 @@ jobs:
           - { image: docker.io/library/fedora:43, podman: "5" } # containers-common 0.67
           - { image: docker.io/library/fedora:44, podman: "5" } # containers-common 0.67
           - { image: quay.io/almalinuxorg/almalinux:9, podman: "6" }
-          - { image: quay.io/almalinuxorg/almalinux:10, podman: "6" }
+          - { image: quay.io/almalinuxorg/almalinux:10, podman: "6" } # its own netavark 2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
