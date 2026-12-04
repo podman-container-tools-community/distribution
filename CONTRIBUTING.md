@@ -90,10 +90,11 @@ is closed.
 
 ```
 .github/workflows/publish.yaml tool releases, schedule, main and pull requests: build, test, publish
+.github/workflows/install.yaml weekly and pull requests changing install.sh: install podman
 .github/workflows/lint.yaml    pull requests: super-linter
 .github/linters/               actionlint and zizmor configuration for super-linter
 packaging/gpg.asc              public key of the packages and indices (authoritative copy)
-packaging/site/                static files of the Pages site (index.html)
+packaging/site/                static files of the Pages site (index.html, install.sh)
 renovate.json                  action updates
 ```
 
@@ -144,6 +145,14 @@ describes the layout of the site and how apt and dnf find the packages. In short
 - **Tests.** Before publishing, the action installs the newest installable and the oldest
   release of every rebuilt tool in Debian 13 and Fedora 43 containers, from the new
   indices served locally and the real release assets.
+- **install.sh** adds our repositories and those of
+  [containers-community](https://github.com/containers-community/distribution)
+  (netavark, aardvark-dns, containers-common; its own key) and makes runc the runtime
+  where crun is too old. `install.yaml` runs it in a container per distribution against
+  the live repositories, checks the podman major version that apt or dnf picks, starts
+  containers on a bridge network and runs a buildah container. When a distribution moves on (new crun or
+  containers-common), adjust the runc case in `install.sh`, the matrix and the table in
+  `README.md` together.
 
 ### Build and test locally
 

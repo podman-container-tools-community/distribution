@@ -6,24 +6,47 @@ APT and RPM repositories for the community builds of
 [podman](https://github.com/podman-container-tools-community/podman). Every release
 stays installable, not only the newest one.
 
-Each tool has its own repository. The examples install podman; use `skopeo` or `buildah`
-in place of `podman` for the others.
+Each tool has its own repository. Podman 6 also needs netavark and aardvark-dns 2.0 and
+the configuration of containers-common 0.68, which most distributions don't ship yet;
+[containers-community](https://github.com/containers-community) packages them in
+[its own repositories](https://containers-community.github.io/distribution/), signed with
+its own key. Add those too for buildah and podman.
+
+## Quick setup
+
+```sh
+curl -fsSL https://podman-container-tools-community.github.io/distribution/install.sh | sudo sh
+sudo apt install podman # or: sudo dnf install podman, sudo zypper install podman
+```
+
+[`install.sh`](packaging/site/install.sh) adds the repositories of skopeo, buildah and
+podman and those of containers-community (not on openSUSE), and on Debian 12 and
+Ubuntu 24.04 makes runc podman's runtime (see [Podman 6](#podman-6)). It changes nothing
+else; the sections below do the same by hand.
 
 ## Debian and Ubuntu
 
-Debian 12, Ubuntu 22.04 and later:
+Debian 12, Ubuntu 22.04 and later. The examples install podman; use `skopeo` or
+`buildah` in place of `podman` for the others.
 
 ```sh
 sudo apt update
 sudo apt install ca-certificates curl
 curl -fsSL https://podman-container-tools-community.github.io/distribution/apt/podman.sources |
   sudo tee /etc/apt/sources.list.d/podman.sources
+# buildah and podman: netavark, aardvark-dns and containers-common from containers-community
+for tool in netavark aardvark-dns containers-common; do
+  curl -fsSL "https://containers-community.github.io/distribution/apt/${tool}.sources" |
+    sudo tee "/etc/apt/sources.list.d/${tool}.sources"
+done
 sudo apt update
 sudo apt install podman
 ```
 
-The `.sources` file carries the signing key. apt reads the index from GitHub Pages and
-downloads the packages from the tool's GitHub releases.
+On Debian 12 and Ubuntu 24.04, also [use runc](#debian-12-and-ubuntu-2404-runc).
+
+The `.sources` files carry the signing keys. apt reads the index from GitHub Pages and
+downloads the packages from the tools' GitHub releases.
 
 An older release: `apt list -a podman` shows all versions,
 `sudo apt install --allow-downgrades podman=<version>` installs one.
@@ -34,6 +57,11 @@ An older release: `apt list -a podman` shows all versions,
 sudo dnf -y install dnf-plugins-core
 sudo dnf config-manager \
   --add-repo https://podman-container-tools-community.github.io/distribution/rpm/podman.repo
+# buildah and podman: netavark and aardvark-dns from containers-community
+for tool in netavark aardvark-dns; do
+  sudo dnf config-manager \
+    --add-repo "https://containers-community.github.io/distribution/rpm/${tool}.repo"
+done
 sudo dnf install podman
 ```
 
@@ -42,6 +70,11 @@ sudo dnf install podman
 ```sh
 sudo dnf config-manager addrepo \
   --from-repofile=https://podman-container-tools-community.github.io/distribution/rpm/podman.repo
+# buildah and podman: netavark and aardvark-dns from containers-community
+for tool in netavark aardvark-dns; do
+  sudo dnf config-manager addrepo \
+    --from-repofile="https://containers-community.github.io/distribution/rpm/${tool}.repo"
+done
 sudo dnf install podman
 ```
 
@@ -67,10 +100,10 @@ An older release: `zypper search -s podman` shows all versions,
 ## Good to know
 
 - Once a repository is added, upgrades keep the tool on these builds: with apt through
-  the packages' epoch, with dnf and zypper through the repository's `priority=10`.
-- Runtime helpers such as `netavark`, `conmon` and `passt` come from your distribution.
-  Podman 6 needs netavark 2.0; see [Podman 5 on older distributions](#podman-5-on-older-distributions).
-  buildah and podman don't install on Ubuntu 22.04, which has no netavark.
+  the packages' epoch, with dnf and zypper through the repository's `priority=10`. The
+  same holds for netavark, aardvark-dns and containers-common from containers-community.
+- The other runtime helpers, such as `conmon`, `crun` and `passt`, come from your
+  distribution. buildah and podman don't install on Ubuntu 22.04, which has no passt.
 - Back to your distribution's package: remove the `.sources` or `.repo` file, then run
   `sudo apt update` and `sudo apt install --allow-downgrades podman=<version>`, or
   `sudo dnf distro-sync podman`.
@@ -80,68 +113,48 @@ An older release: `zypper search -s podman` shows all versions,
   `/etc/apt/keyrings/podman-container-tools-community.asc`. The old one no longer gets
   new releases. `.repo` files keep working.
 
-## Podman 5 on older distributions
+## Podman 6
 
-Podman 6 needs netavark 2.0 and the configuration files of containers-common 0.68. Most
-distributions still ship older versions:
+Podman 6 needs netavark and aardvark-dns 2.0 and the configuration of containers-common
+0.68. Add the containers-community repositories and apt or dnf installs them where your
+distribution's are older; without them Podman 6 can't start containers on Debian, Ubuntu
+and RHEL 9. Tested weekly with the setup above:
 
-| Distribution | netavark | `apt install podman` / `dnf install podman` | Do this |
-|---|---|---|---|
-| Debian 12 | 1.4 | fails ("held broken packages") | pin Podman 5 with apt |
-| Debian 13 | 1.14 | fails | pin Podman 5 with apt |
-| Ubuntu 24.04 | 1.4 | fails | pin Podman 5 with apt |
-| Ubuntu 26.04 | 1.16 | fails | pin Podman 5 with apt |
-| Fedora 43, 44 | 1.17 | installs Podman 5 by itself | nothing |
-| RHEL 9 and rebuilds | 1.17 | installs Podman 6, which can't use this netavark | exclude Podman 6 with dnf |
-| RHEL 10 and rebuilds | 2.1 | installs Podman 6 | nothing |
+| Distribution | `apt install podman` / `dnf install podman` gives |
+|---|---|
+| Debian 12, Ubuntu 24.04 | Podman 6, with [runc](#debian-12-and-ubuntu-2404-runc) |
+| Debian 13, Ubuntu 26.04 | Podman 6 |
+| Fedora 43, 44 | Podman 5, as Fedora's containers-common is 0.67; Podman 6 follows with 0.68 |
+| RHEL 9, 10 and rebuilds | Podman 6 |
 
-Podman 5 keeps getting patch releases (5.8.x) here, so the fix is not to install one fixed
-version but to tell the package manager to stay on 5.x. Updates within 5.x then keep
-coming with every `apt upgrade` or `dnf upgrade`.
+Followed an earlier version of this page and kept Podman 5? Delete
+`/etc/apt/preferences.d/podman`, or the `excludepkgs=podman-6*` line in
+`/etc/yum.repos.d/podman.repo`, add the containers-community repositories and upgrade.
 
-### apt (Debian, Ubuntu)
+### Debian 12 and Ubuntu 24.04: runc
 
-Create `/etc/apt/preferences.d/podman` before `sudo apt install podman`:
-
-```sh
-sudo tee /etc/apt/preferences.d/podman <<'EOF'
-Package: podman
-Pin: version 6:5.*
-Pin-Priority: 1001
-EOF
-```
-
-What the lines mean:
-
-- `Package: podman`: the rule applies to the podman package only.
-- `Pin: version 6:5.*`: it matches every podman version that starts with `5.` (the `6:`
-  in front is the packages' epoch, which `apt list -a podman` also shows).
-- `Pin-Priority: 1001`: apt prefers these versions over all others, including newer
-  ones, so it picks the newest 5.x and never offers 6.x.
-
-Check it with `apt-cache policy podman`: the candidate is the newest 5.x. Once your
-distribution has netavark 2.0, delete the file and `sudo apt upgrade` moves to Podman 6.
-
-### dnf (RHEL 9, AlmaLinux 9, Rocky Linux 9, CentOS Stream 9)
-
-These have netavark 1.17 with epoch 3, which dnf counts as newer than the 2.0 that
-Podman 6 requires, so dnf installs Podman 6 anyway. Exclude Podman 6 from this
-repository after adding it:
+Their crun (1.8, 1.14) is too old for these podman and buildah builds: containers fail
+with `crun: unknown version specified`, also with Podman 5. Use runc instead
+(`install.sh` does this):
 
 ```sh
-sudo dnf config-manager --save \
-  --setopt='podman-container-tools-community-podman.excludepkgs=podman-6*'
-sudo dnf install podman
+sudo mkdir -p /etc/containers/containers.conf.d
+printf '[engine]\nruntime = "runc"\n' |
+  sudo tee /etc/containers/containers.conf.d/50-runc.conf
+sudo apt install podman runc
 ```
 
-This adds `excludepkgs=podman-6*` to `/etc/yum.repos.d/podman.repo`, so dnf only sees the
-5.x packages. Remove that line to get Podman 6.
+Delete the file once your distribution has crun 1.21 or newer.
 
-## Signing key
+## Signing keys
 
-One key signs the repositories and the packages:
+One key signs these repositories and the skopeo, buildah and podman packages:
 [`packaging/gpg.asc`](packaging/gpg.asc), fingerprint
 `59E1 335F 8162 F5DF FE1D 4DA9 7243 E2C2 DA62 80BC`.
+
+containers-community signs its repositories and packages with its own key,
+[`gpg.asc`](https://containers-community.github.io/distribution/gpg.asc), fingerprint
+`B9D5 3525 D52C 03C8 56ED 38D3 54CB 7EDE 7DE7 72B1`.
 
 ## Contributing
 
