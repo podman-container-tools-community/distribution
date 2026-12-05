@@ -1,13 +1,17 @@
 # Contributing
 
 Thanks for helping out! This repository publishes the APT and RPM repositories for the
-community builds of skopeo, buildah and podman. It holds a workflow and the static files
+community builds of skopeo, buildah, podman, netavark, aardvark-dns and containers-common,
+as one repository. It holds a workflow and the static files
 of the site only; [release-pkg-index](https://github.com/jkroepke/release-pkg-index)
 builds the indices. Problems with a package itself, such as its contents or dependencies, belong
 in the tool's repository:
 [skopeo](https://github.com/podman-container-tools-community/skopeo/issues),
-[buildah](https://github.com/podman-container-tools-community/buildah/issues) or
-[podman](https://github.com/podman-container-tools-community/podman/issues).
+[buildah](https://github.com/podman-container-tools-community/buildah/issues),
+[podman](https://github.com/podman-container-tools-community/podman/issues),
+[netavark](https://github.com/podman-container-tools-community/netavark/issues),
+[aardvark-dns](https://github.com/podman-container-tools-community/aardvark-dns/issues) or
+[containers-common](https://github.com/podman-container-tools-community/containers-common/issues).
 
 ## Reporting a problem
 
@@ -42,11 +46,15 @@ them. [Build and test locally](#build-and-test-locally) has the commands.
 - Runners are `ubuntu-26.04`.
 - `packaging/gpg.asc` is the authoritative public key; the tool repositories sign their
   packages with the same key and link here instead of keeping a copy. The private key is
-  in the secrets `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`, here and in the tool
-  repositories. Only runs on `main` sign with it and publish;
-  pull requests use a throwaway key.
-- Never rename or move `apt/<tool>/`, `apt/<tool>.sources`, `rpm/<tool>/` or
-  `rpm/<tool>.repo` on `gh-pages`: users' sources point at them. The setup commands in the tool repositories' `README.md`
+  in the organization secrets `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`. Only runs on
+  `main` sign with it and publish; pull requests use a throwaway key. The file also holds
+  the containers-community key (`B9D5 ... 72B1`), which signed the RPMs of netavark and
+  aardvark-dns released before those repositories moved into this organization; keep it
+  while those releases are indexed.
+- Never rename or move `apt/packages/`, `apt/packages.sources`, `rpm/packages/` or
+  `rpm/packages.repo` on `gh-pages`: users' sources point at them. (The per-tool
+  repositories were replaced by this one in December 2026; `install.sh` removes their
+  files.) The setup commands in the tool repositories' `README.md`
   point here; keep them in sync when URLs change.
 - Keep `README.md` user-facing. Everything for contributors, the rules as well as how
   the indices are built and tested, belongs in this file. `AGENTS.md` only points here
@@ -82,8 +90,12 @@ is closed.
 
 - The APT and RPM repositories for the releases of
   [skopeo](https://github.com/podman-container-tools-community/skopeo),
-  [buildah](https://github.com/podman-container-tools-community/buildah) and
-  [podman](https://github.com/podman-container-tools-community/podman). Those repositories
+  [buildah](https://github.com/podman-container-tools-community/buildah),
+  [podman](https://github.com/podman-container-tools-community/podman),
+  [netavark](https://github.com/podman-container-tools-community/netavark),
+  [aardvark-dns](https://github.com/podman-container-tools-community/aardvark-dns) and
+  [containers-common](https://github.com/podman-container-tools-community/containers-common).
+  Those repositories
   build, sign and release the packages; this one only indices them.
 
 ### Layout
@@ -112,14 +124,15 @@ describes the layout of the site and how apt and dnf find the packages. In short
   failed dispatch. Runs don't overlap: GitHub keeps one waiting run and cancels older
   waiting ones, which is fine because every run builds the indices of all releases.
 - **Release list.** The published releases with a `vX.Y.Z` tag of each tool, with their
-  `.deb` and `.rpm` assets.
-- **APT.** A flat repository per tool under `apt/<tool>/` on GitHub Pages. Its
+  `.deb` and `.rpm` assets. All tools go into one repository, `packages` (input `name`
+  of release-pkg-index).
+- **APT.** One flat repository under `apt/packages/` on GitHub Pages. Its
   `Filename` entries are relative to `https://github.com/podman-container-tools-community/`.
-  `apt/<tool>.sources` uses apt's `mirror+` method: `apt/<tool>/mirrors.txt` lists Pages
+  `apt/packages.sources` uses apt's `mirror+` method: `apt/packages/mirrors.txt` lists Pages
   for the index files and github.com for the packages, so apt downloads each `.deb` from
   the tool's release. The `.sources` file carries the key inline (apt 2.3 or newer).
-- **RPM.** `rpm/<tool>/` holds the merged metadata; every package carries an `xml:base`
-  of its release download URL, which dnf 4 and dnf 5 follow. `rpm/<tool>.repo` refers to
+- **RPM.** `rpm/packages/` holds the merged metadata; every package carries an `xml:base`
+  of its release download URL, which dnf 4 and dnf 5 follow. `rpm/packages.repo` refers to
   a mirror list that points at a snapshot of one build's metadata and signature. The
   `.repo` file sets `priority=10` (dnf's default is 99): RHEL and its rebuilds ship
   skopeo with epoch 3 and, on EL10, podman with epoch 7, above ours, so without it dnf
@@ -130,8 +143,8 @@ describes the layout of the site and how apt and dnf find the packages. In short
   dependency `(containers-common or libcontainers-common)` don't install on openSUSE,
   so the smoke test doesn't run zypper yet; add `docker.io/opensuse/tumbleweed` to
   `smoke-test-rpm-images` once every tool has such a release.
-- **State.** The `gh-pages` branch is both the site and the state: `state/<tool>.txt`
-  lists the release assets the tool's indices were built from, and per-release caches
+- **State.** The `gh-pages` branch is both the site and the state: `state/packages.txt`
+  lists the release assets the indices were built from, and per-release caches
   keep the metadata of each release. A run downloads only the packages of new or changed
   releases and skips a tool whose releases did not change. `force` drops the caches and
   downloads every package once, about 12 GB.
@@ -150,12 +163,12 @@ describes the layout of the site and how apt and dnf find the packages. In short
 - **Tests.** Before publishing, the action installs the newest installable and the oldest
   release of every rebuilt tool in Debian 13 and Fedora 43 containers, from the new
   indices served locally and the real release assets.
-- **install.sh** adds our repositories and those of
-  [containers-community](https://github.com/containers-community/distribution)
-  (netavark, aardvark-dns, containers-common; its own key) and makes runc the runtime
-  where crun is too old. With dnf it asks for the distribution's netavark first and
-  leaves the containers-community repositories out where that is 2.0 or newer. dnf and
-  zypper refresh, and import keys for, our repositories only. `install.yaml` runs it in a container per distribution against
+- **install.sh** adds the one repository, removes the per-tool `.sources` and `.repo`
+  files of earlier setups (ours and containers-community's, only if they point at one of
+  the two Pages sites) and makes runc the runtime where crun is too old. With dnf it asks
+  for the distribution's netavark first and excludes netavark and aardvark-dns from our
+  repository where that is 2.0 or newer. dnf and zypper refresh, and import the key for,
+  our repository only. `install.yaml` runs it in a container per distribution against
   the live repositories, checks the podman major version that apt or dnf picks, starts
   containers on a bridge network and runs a buildah container. When a distribution moves on (new crun or
   containers-common), adjust the runc case in `install.sh`, the matrix and the table in
@@ -170,11 +183,12 @@ in `REPOSITORIES`, for example:
 ```sh
 mkdir site
 GITHUB_REPOSITORY=podman-container-tools-community/distribution \
-  REPOSITORIES=podman-container-tools-community/skopeo MIN_VERSION=v1.25.0 \
+  REPOSITORIES="podman-container-tools-community/skopeo podman-container-tools-community/netavark" \
+  NAME=packages MIN_VERSION=v1.25.0 \
   FORMATS="apt rpm" RPM_PRIORITY=10 PUBLIC_KEY=packaging/gpg.asc \
   ../release-pkg-index/scripts/build.sh site
-GITHUB_REPOSITORY=podman-container-tools-community/distribution \
-  ../release-pkg-index/scripts/smoke-test.sh site skopeo
+GITHUB_REPOSITORY=podman-container-tools-community/distribution NAME=packages \
+  ../release-pkg-index/scripts/smoke-test.sh site packages
 ```
 
 Without `GPG_FINGERPRINT` the indices are unsigned, and apt and dnf refuse them; set it

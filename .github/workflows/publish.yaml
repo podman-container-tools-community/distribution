@@ -1,9 +1,9 @@
 name: publish
 
-# Builds the APT and RPM repositories of every published skopeo, buildah and podman
-# release with jkroepke/release-pkg-index and publishes them on the gh-pages branch, which
-# GitHub Pages serves. Only the indices go there; the packages stay in the tool
-# repositories' releases.
+# Builds one APT and one RPM repository ("packages") of every published skopeo, buildah,
+# podman, netavark, aardvark-dns and containers-common release with
+# jkroepke/release-pkg-index and publishes it on the gh-pages branch, which GitHub Pages
+# serves. Only the indices go there; the packages stay in the tool repositories' releases.
 #
 # gh-pages also holds the state between runs, so a run only downloads the packages of new
 # releases and skips tools without changes. The release.yaml of each tool repository

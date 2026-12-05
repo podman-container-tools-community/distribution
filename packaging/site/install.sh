@@ -1,26 +1,28 @@
 #!/bin/sh
-# Adds the APT or RPM repositories of skopeo, buildah and podman, together with the ones
-# of containers-community for netavark, aardvark-dns and containers-common: Podman 6
-# needs netavark and aardvark-dns 2.0 and the configuration of containers-common 0.68,
-# which most distributions don't ship yet. Each project signs with its own key; the
-# .sources and .repo files carry or name it.
+# Adds the APT or RPM repository of podman-container-tools-community: skopeo, buildah and
+# podman, and netavark, aardvark-dns and containers-common, which Podman 6 needs (netavark
+# and aardvark-dns 2.0, the configuration of containers-common 0.68) and most
+# distributions don't ship yet. The .sources and .repo files carry or name the key.
 #
 #   curl -fsSL https://podman-container-tools-community.github.io/distribution/install.sh | sudo sh
 #
 # Then install a tool with apt, dnf or zypper, for example `sudo apt install podman`.
-# Running the script again rewrites the same files.
+# Running the script again rewrites the same files. It also removes the per-tool files
+# that earlier versions of it wrote (skopeo, buildah, podman, and netavark, aardvark-dns
+# and containers-common of containers-community): those repositories are gone.
 #
 # The crun of Debian 12 and Ubuntu 24.04 (1.8, 1.14) is too old for these podman and
 # buildah builds ("unknown version specified"), so there the script makes runc the
 # default runtime in /etc/containers/containers.conf.d/; install runc with podman. On
 # other releases it removes that file again, if it wrote it.
-# With dnf, the containers-community repositories are added only where the
-# distribution's netavark is older than 2.0.
+# With dnf, netavark and aardvark-dns are excluded from the repository where the
+# distribution's netavark is 2.0 or newer already.
 # Fedora 43 and 44 ship containers-common 0.67, so dnf keeps Podman 5 there by itself.
 set -eu
 
-PCTC=https://podman-container-tools-community.github.io/distribution
-CC=https://containers-community.github.io/distribution
+PAGES=https://podman-container-tools-community.github.io/distribution
+NAME=podman-container-tools-community
+REPO_ID=podman-container-tools-community-packages
 
 log() {
   printf '%s\n' "$*" >&2
@@ -42,13 +44,22 @@ download() {
   log "wrote $2"
 }
 
+# remove_old DIR EXTENSION: the per-tool files of earlier versions of this script, and
+# only if they point at our Pages sites.
+remove_old() {
+  for tool in skopeo buildah podman netavark aardvark-dns containers-common; do
+    file="$1/${tool}.$2"
+    if [ -f "${file}" ] &&
+      grep -qE '(podman-container-tools-community|containers-community)\.github\.io/distribution' "${file}"; then
+      rm -f "${file}"
+      log "removed ${file}: replaced by ${NAME}.$2"
+    fi
+  done
+}
+
 setup_apt() {
-  for tool in skopeo buildah podman; do
-    download "${PCTC}/apt/${tool}.sources" "/etc/apt/sources.list.d/${tool}.sources"
-  done
-  for tool in netavark aardvark-dns containers-common; do
-    download "${CC}/apt/${tool}.sources" "/etc/apt/sources.list.d/${tool}.sources"
-  done
+  remove_old /etc/apt/sources.list.d sources
+  download "${PAGES}/apt/packages.sources" "/etc/apt/sources.list.d/${NAME}.sources"
   # shellcheck disable=SC1091 # the distribution's file
   codename="$(. /etc/os-release && echo "${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}")"
   runc=/etc/containers/containers.conf.d/50-runc.conf
@@ -77,46 +88,34 @@ setup_apt() {
 }
 
 setup_dnf() {
-  # RHEL 10 ships netavark 2 itself. Asked first, while the repository
-  # keys may not be imported yet; a run that added the containers-community
-  # repositories before keeps them. No answer: add them.
-  netavark=""
-  if [ ! -f /etc/yum.repos.d/netavark.repo ]; then
-    netavark="$(dnf -q repoquery --latest-limit=1 --qf '%{version}\n' netavark </dev/null 2>/dev/null | head -n 1)" || netavark=""
-  fi
-  repos=""
-  for tool in skopeo buildah podman; do
-    download "${PCTC}/rpm/${tool}.repo" "/etc/yum.repos.d/${tool}.repo"
-    repos="${repos} --repo podman-container-tools-community-${tool}"
-  done
+  remove_old /etc/yum.repos.d repo
+  # RHEL 10 ships netavark 2 itself. Asked without our repository, while its key may not
+  # be imported yet. No answer: take ours.
+  file="/etc/yum.repos.d/${NAME}.repo"
+  without=""
+  [ ! -f "${file}" ] || without="--disablerepo=${REPO_ID}"
+  # shellcheck disable=SC2086 # without is an option or nothing
+  netavark="$(dnf -q repoquery ${without} --latest-limit=1 --qf '%{version}\n' netavark </dev/null 2>/dev/null | head -n 1)" || netavark=""
+  download "${PAGES}/rpm/packages.repo" "${file}"
   case "${netavark}" in
   [2-9].* | [1-9][0-9]*.*)
-    log "netavark ${netavark} is in the distribution: containers-community repositories not needed"
-    ;;
-  *)
-    for tool in netavark aardvark-dns; do
-      download "${CC}/rpm/${tool}.repo" "/etc/yum.repos.d/${tool}.repo"
-      repos="${repos} --repo containers-community-${tool}"
-    done
+    echo "excludepkgs=netavark aardvark-dns" >>"${file}"
+    log "netavark ${netavark} is in the distribution: netavark and aardvark-dns excluded from ${REPO_ID}"
     ;;
   esac
-  # -y imports the keys, and only of these repositories; stdin is the script itself
-  # with curl | sh.
-  # shellcheck disable=SC2086 # repos holds options
-  dnf -y makecache ${repos} </dev/null
+  # -y imports the key, and only of this repository; stdin is the script itself with
+  # curl | sh.
+  dnf -y makecache --repo "${REPO_ID}" </dev/null
 }
 
 setup_zypper() {
-  for tool in skopeo buildah podman; do
-    download "${PCTC}/rpm/${tool}.repo" "/etc/zypp/repos.d/${tool}.repo"
-  done
-  # The key is imported for these repositories only.
-  zypper --non-interactive --gpg-auto-import-keys refresh \
-    podman-container-tools-community-skopeo podman-container-tools-community-buildah \
-    podman-container-tools-community-podman </dev/null
+  remove_old /etc/zypp/repos.d repo
+  download "${PAGES}/rpm/packages.repo" "/etc/zypp/repos.d/${NAME}.repo"
+  # The key is imported for this repository only.
+  zypper --non-interactive --gpg-auto-import-keys refresh "${REPO_ID}" </dev/null
 }
 
-[ "$(id -u)" -eq 0 ] || die "run as root: curl -fsSL ${PCTC}/install.sh | sudo sh"
+[ "$(id -u)" -eq 0 ] || die "run as root: curl -fsSL ${PAGES}/install.sh | sudo sh"
 command -v curl >/dev/null || die "curl is missing"
 
 packages=podman
