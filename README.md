@@ -20,9 +20,11 @@ sudo apt install podman # or: sudo dnf install podman, sudo zypper install podma
 ```
 
 [`install.sh`](packaging/site/install.sh) adds the repositories of skopeo, buildah and
-podman and those of containers-community (not on openSUSE), and on Debian 12 and
-Ubuntu 24.04 makes runc podman's runtime (see [Podman 6](#podman-6)). It changes nothing
-else; the sections below do the same by hand.
+podman and those of containers-community (with dnf only where the distribution's
+netavark is older than 2.0, and not on openSUSE), and on Debian 12 and Ubuntu 24.04
+makes runc podman's runtime (see [Podman 6](#podman-6)). It imports the signing keys
+of these repositories only and changes nothing else; the sections below do the same by
+hand.
 
 ## Debian and Ubuntu
 

@@ -90,6 +90,7 @@ is closed.
 
 ```
 .github/workflows/publish.yaml tool releases, schedule, main and pull requests: build, test, publish
+.github/actions/index/         the release-pkg-index call that both jobs of publish.yaml share
 .github/workflows/install.yaml weekly and pull requests changing install.sh: install podman
 .github/workflows/lint.yaml    pull requests: super-linter
 .github/linters/               actionlint and zizmor configuration for super-linter
@@ -142,13 +143,19 @@ describes the layout of the site and how apt and dnf find the packages. In short
   `GPG_PASSPHRASE`), the same one the tool repositories sign their packages with. Pull
   requests sign with a throwaway key made in the run, so the signing and verification
   steps run too; nothing is published, and the secrets are not passed to the action.
+- **Two jobs.** `publish` runs for pull requests with a token that can only read;
+  `pages` runs on `main` with `contents: write` and the key. Both call
+  `.github/actions/index`, so a pull request tests what `main` publishes. Change the
+  inputs of release-pkg-index there, not in the workflow.
 - **Tests.** Before publishing, the action installs the newest installable and the oldest
   release of every rebuilt tool in Debian 13 and Fedora 43 containers, from the new
   indices served locally and the real release assets.
 - **install.sh** adds our repositories and those of
   [containers-community](https://github.com/containers-community/distribution)
   (netavark, aardvark-dns, containers-common; its own key) and makes runc the runtime
-  where crun is too old. `install.yaml` runs it in a container per distribution against
+  where crun is too old. With dnf it asks for the distribution's netavark first and
+  leaves the containers-community repositories out where that is 2.0 or newer. dnf and
+  zypper refresh, and import keys for, our repositories only. `install.yaml` runs it in a container per distribution against
   the live repositories, checks the podman major version that apt or dnf picks, starts
   containers on a bridge network and runs a buildah container. When a distribution moves on (new crun or
   containers-common), adjust the runc case in `install.sh`, the matrix and the table in

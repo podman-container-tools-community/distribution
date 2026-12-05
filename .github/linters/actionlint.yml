@@ -2,3 +2,9 @@
 self-hosted-runner:
   labels:
     - ubuntu-26.04
+# `uses: $/path` names an action of this repository at the commit of the run. The
+# actionlint release bundled with super-linter does not know the syntax yet.
+paths:
+  .github/workflows/**/*.yaml:
+    ignore:
+      - 'specifying action "\$/.+" in invalid format'
