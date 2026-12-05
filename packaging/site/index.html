@@ -12,41 +12,39 @@
 </style>
 </head>
 <body>
-<h1>APT and RPM repositories</h1>
+<h1>APT and RPM repository</h1>
 <p>Community builds of
 <a href="https://github.com/podman-container-tools-community/skopeo">skopeo</a>,
-<a href="https://github.com/podman-container-tools-community/buildah">buildah</a> and
-<a href="https://github.com/podman-container-tools-community/podman">podman</a>.
-Every release stays installable. Replace <code>skopeo</code> with <code>buildah</code> or
-<code>podman</code> for the others.</p>
+<a href="https://github.com/podman-container-tools-community/buildah">buildah</a>,
+<a href="https://github.com/podman-container-tools-community/podman">podman</a>,
+<a href="https://github.com/podman-container-tools-community/netavark">netavark</a>,
+<a href="https://github.com/podman-container-tools-community/aardvark-dns">aardvark-dns</a> and
+<a href="https://github.com/podman-container-tools-community/containers-common">containers-common</a>,
+in one repository. Every release stays installable.</p>
 
 <h2>Quick setup</h2>
-<p>Adds all three repositories and, for Podman 6, the
-<a href="https://containers-community.github.io/distribution/">containers-community</a>
-ones for netavark, aardvark-dns and containers-common:</p>
 <pre><code>curl -fsSL https://podman-container-tools-community.github.io/distribution/install.sh | sudo sh
 sudo apt install podman   # or dnf, zypper</code></pre>
 
 <h2>apt (Debian 12, Ubuntu 22.04 and later)</h2>
-<pre><code>curl -fsSL https://podman-container-tools-community.github.io/distribution/apt/skopeo.sources |
-  sudo tee /etc/apt/sources.list.d/skopeo.sources
+<pre><code>curl -fsSL https://podman-container-tools-community.github.io/distribution/apt/packages.sources |
+  sudo tee /etc/apt/sources.list.d/podman-container-tools-community.sources
 sudo apt update
-sudo apt install skopeo</code></pre>
+sudo apt install podman</code></pre>
 
 <h2>dnf (Fedora, RHEL and rebuilds)</h2>
-<pre><code>sudo curl -fsSL -o /etc/yum.repos.d/skopeo.repo \
-  https://podman-container-tools-community.github.io/distribution/rpm/skopeo.repo
-sudo dnf install skopeo</code></pre>
+<pre><code>sudo curl -fsSL -o /etc/yum.repos.d/podman-container-tools-community.repo \
+  https://podman-container-tools-community.github.io/distribution/rpm/packages.repo
+sudo dnf install podman</code></pre>
 
 <h2>zypper (openSUSE)</h2>
 <pre><code>sudo zypper addrepo \
-  https://podman-container-tools-community.github.io/distribution/rpm/skopeo.repo
-sudo zypper install skopeo</code></pre>
+  https://podman-container-tools-community.github.io/distribution/rpm/packages.repo
+sudo zypper install podman</code></pre>
 
 <p>Signing key: <a href="gpg.asc">gpg.asc</a>, fingerprint
 <code>59E1 335F 8162 F5DF FE1D 4DA9 7243 E2C2 DA62 80BC</code>; the <code>.sources</code>
-file carries it. containers-community signs with its own key. Details, Podman 6 and older
-releases:
+file carries it. Details, Podman 6, older releases and setups with one file per tool:
 <a href="https://github.com/podman-container-tools-community/distribution#readme">README</a>.</p>
 </body>
 </html>

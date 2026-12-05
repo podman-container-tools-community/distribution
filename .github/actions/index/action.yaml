@@ -22,15 +22,29 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: jkroepke/release-pkg-index@ba7a66cc42c3e5ccc8801e1c185d51c2c0aad1bf # v1.0.1
+    - uses: jkroepke/release-pkg-index@99dfdcfbcb89afb3c2f30bc2ee875b98f4bd6787 # v1.1.1
       with:
         repositories: |
           podman-container-tools-community/skopeo
           podman-container-tools-community/buildah
           podman-container-tools-community/podman
+          podman-container-tools-community/netavark
+          podman-container-tools-community/aardvark-dns
+          podman-container-tools-community/containers-common
+        # One APT and one RPM repository for all of them: apt/packages.sources and
+        # rpm/packages.repo.
+        name: packages
         formats: apt rpm
         rpm-priority: "10"
         site-files: packaging/site
+        # netavark and aardvark-dns live in /usr/libexec/podman, containers-common has
+        # configuration files only.
+        smoke-test-command: |
+          case "$PACKAGE" in
+          netavark | aardvark-dns) "/usr/libexec/podman/$PACKAGE" version ;;
+          containers-common) test -s /usr/share/containers/containers.conf ;;
+          *) "$PACKAGE" --version ;;
+          esac
         public-key-file: packaging/gpg.asc
         publish: ${{ inputs.publish }}
         force: ${{ inputs.force }}
