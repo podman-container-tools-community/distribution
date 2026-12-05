@@ -22,9 +22,7 @@ inputs:
 runs:
   using: composite
   steps:
-    # v1.1.0 plus jkroepke/release-pkg-index#18 (RPM smoke test of packages that another
-    # one pulled in, such as netavark by aardvark-dns); back to a release once it is out.
-    - uses: jkroepke/release-pkg-index@1a01105a4853ff24c6485d9bebaf99f622752cf6 # v1.1.0 + #18
+    - uses: jkroepke/release-pkg-index@99dfdcfbcb89afb3c2f30bc2ee875b98f4bd6787 # v1.1.1
       with:
         repositories: |
           podman-container-tools-community/skopeo
