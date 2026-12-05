@@ -21,7 +21,7 @@
 set -eu
 
 PAGES=https://podman-container-tools-community.github.io/distribution
-NAME=podman-container-tools-community
+REPO_FILE=podman-container-tools-community
 REPO_ID=podman-container-tools-community-packages
 
 log() {
@@ -52,14 +52,14 @@ remove_old() {
     if [ -f "${file}" ] &&
       grep -qE '(podman-container-tools-community|containers-community)\.github\.io/distribution' "${file}"; then
       rm -f "${file}"
-      log "removed ${file}: replaced by ${NAME}.$2"
+      log "removed ${file}: replaced by ${REPO_FILE}.$2"
     fi
   done
 }
 
 setup_apt() {
   remove_old /etc/apt/sources.list.d sources
-  download "${PAGES}/apt/packages.sources" "/etc/apt/sources.list.d/${NAME}.sources"
+  download "${PAGES}/apt/packages.sources" "/etc/apt/sources.list.d/${REPO_FILE}.sources"
   # shellcheck disable=SC1091 # the distribution's file
   codename="$(. /etc/os-release && echo "${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}")"
   runc=/etc/containers/containers.conf.d/50-runc.conf
@@ -91,7 +91,7 @@ setup_dnf() {
   remove_old /etc/yum.repos.d repo
   # RHEL 10 ships netavark 2 itself. Asked without our repository, while its key may not
   # be imported yet. No answer: take ours.
-  file="/etc/yum.repos.d/${NAME}.repo"
+  file="/etc/yum.repos.d/${REPO_FILE}.repo"
   without=""
   [ ! -f "${file}" ] || without="--disablerepo=${REPO_ID}"
   # shellcheck disable=SC2086 # without is an option or nothing
@@ -110,7 +110,7 @@ setup_dnf() {
 
 setup_zypper() {
   remove_old /etc/zypp/repos.d repo
-  download "${PAGES}/rpm/packages.repo" "/etc/zypp/repos.d/${NAME}.repo"
+  download "${PAGES}/rpm/packages.repo" "/etc/zypp/repos.d/${REPO_FILE}.repo"
   # The key is imported for this repository only.
   zypper --non-interactive --gpg-auto-import-keys refresh "${REPO_ID}" </dev/null
 }
