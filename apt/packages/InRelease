@@ -1,0 +1,37 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Acquire-By-Hash: yes
+Architectures: amd64 arm64
+Date: Sun, 06 Dec 2026 05:33:35 +0000
+Description: packages from podman-container-tools-community/skopeo, podman-container-tools-community/buildah, podman-container-tools-community/podman, podman-container-tools-community/netavark, podman-container-tools-community/aardvark-dns, podman-container-tools-community/containers-common
+Label: packages
+Origin: podman-container-tools-community
+MD5Sum:
+ e13334d5ac642c13d6b0e8cc73037766           377962 Packages
+ 98600441210df2652264ba6e968e5851            64364 Packages.xz
+SHA1:
+ 74ff71e4063778ef8feb38b1e5ecbb381feb72dc           377962 Packages
+ 4b6e91ff09ee4c42bb2fcae0b3fa640b90a0088c            64364 Packages.xz
+SHA256:
+ e2e046dc8361510a53fcfbaf8a533c810f1244523b7e80fa7bcbd10df85d5307           377962 Packages
+ 6c0ef50a0b5bc53da217a89433020894062627cc95a6102bb6fb43c4de0f9a73            64364 Packages.xz
+SHA512:
+ c22fee0988126dc2529dcd3cb888a062725641e61a3752c7b0850646d0854d098ebd52bd913211d0a83af65bc5b97588640525c0c60a7328452b76c9718ca686           377962 Packages
+ 61bd5f527a95e8529294ab3cc8c4f9fdb375381c252eee904455ee497b5bb788a9968d171f6e9c107e69ecb40cd41d58ca034f8c6ffb5fe322f208a7971e8df0            64364 Packages.xz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEWeEzX4Fi9d/+HU2pckPiwtpigLwFAmsU868ACgkQckPiwtpi
+gLzjmBAAvfqqDJPSWopWRq54wDFl9IwvYl25gRo8PiO+rxZohVx0pfJyA4+PTei6
+QcOPkuVHx+D+cLrMlr/4yG275IZvmQk5uDsp1tgVCqeuLa5y9+gp9eTZ+MoE3GcS
+InHnauGgKXdl/G7miP8DjqmtjVLZpw5uo842M/qjQeW3f64RrNLKr/A3lXRW/QIq
+hao5PxktBWemIzMlrcxiJ60eGYX6C24m3/fpBM2J1REV8VXv2o4EBvL430z7a9to
+gG0XUSfedOAzFyQ96mP3ZB7EO6wLClTTy052ZnbUVQ6hrsK8inkgx8TRgB7FSuzf
+/W1tO+j04agif8oTkA2EWAfnUo9kr62Ie5QWihssVLQoGIB2OjEFHwuEyZbHSUCP
+GdDHBL78hL5vcpaHT7ilmjCqjCm4xCkQQD46OrwtnAvXn7OBe1eXNVErYfa5gkj2
+NBMUGFz0ARvimc+QQlQXOVnsveoKzG+R9m7e211MQya3j+dO3VXiTix9z8Abwy/w
+Cv2t9wfKNXoyAByMiLsgj0q/KmtbHRBzld+qQXCv2L4biqmQupUk3NPWQLhXmZOQ
+OLfhdpVEnhPVcmW1Hxoulz1K7oqtvMIDvQnDlGasVPo0IyudVECs+FpucXO+fPnm
++8LXXgNTSCzOTPLynWNufjkAWm7PsiOB7BN6eKZOnGTP5Ql1r/Y=
+=bF9+
+-----END PGP SIGNATURE-----

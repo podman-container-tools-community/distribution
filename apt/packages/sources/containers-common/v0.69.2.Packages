@@ -1,0 +1,22 @@
+Package: containers-common
+Architecture: all
+Version: 5:0.69.2
+Multi-Arch: foreign
+Priority: optional
+Maintainer: containers-community <https://github.com/containers-community/containers-common/issues>
+Installed-Size: 75
+Provides: golang-github-containers-common (= 0.69.2)
+Conflicts: golang-github-containers-common
+Breaks: podman (<< 5.7~), buildah (<< 1.42~), skopeo (<< 1.21~)
+Replaces: golang-github-containers-common, containers-storage
+Filename: containers-common/releases/download/v0.69.2/containers-common_0.69.2_all.deb
+Size: 25680
+MD5sum: 0a5a78f63787efec7b9fe1d2ce39b337
+SHA1: 33192f876732cd9def9139aea5857283c5b866b3
+SHA256: 672bef97c2f3c3241d6fb0711e5734a779f9973596595618ecf25fce41017bd9
+SHA512: d9f5bd25e008cc12d63f7fe582262ec5f46447c0c24f2d44d5a02709ed7eca326e06ef46937ab0c50bfc2c1a9078416d23a4676ae3d75d56ed9de46d9ee56745
+Homepage: https://github.com/containers-community/containers-common
+Description: Community build of the containers-common configuration (upstream:
+ github.com/containers/container-libs). Default containers.conf, storage.conf,
+ registries.conf, policy.json and seccomp.json for podman, buildah and skopeo.
+

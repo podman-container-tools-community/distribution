@@ -1,2 +1,0 @@
-https://podman-container-tools-community.github.io/distribution/apt/buildah/	type:index
-https://github.com/podman-container-tools-community/	type:deb

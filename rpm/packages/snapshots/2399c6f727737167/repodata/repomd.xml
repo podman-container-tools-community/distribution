@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
+  <revision>1796535533</revision>
+  <data type="primary">
+    <checksum type="sha256">2274b94ae647493db1d6ba8f24cc0c34d4ee6fd43e7c1371e017c1f4ebd26b71</checksum>
+    <open-checksum type="sha256">7a0753018d460f4ae9bd8dd346ea24d0c374ed0ea3310ba05d62e8ac236b7b29</open-checksum>
+    <location href="repodata/2274b94ae647493db1d6ba8f24cc0c34d4ee6fd43e7c1371e017c1f4ebd26b71-primary.xml.zst"/>
+    <timestamp>1796535533</timestamp>
+    <size>29051</size>
+    <open-size>698058</open-size>
+  </data>
+  <data type="filelists">
+    <checksum type="sha256">09ef6347a8132e000e85222c629e26178e8b5995d5ffabac1d0519658a64c26f</checksum>
+    <open-checksum type="sha256">2958345f0c4b020faf2089fe54f0924998723ab7ccc3da4cfc2cb41097f08aac</open-checksum>
+    <location href="repodata/09ef6347a8132e000e85222c629e26178e8b5995d5ffabac1d0519658a64c26f-filelists.xml.zst"/>
+    <timestamp>1796535533</timestamp>
+    <size>15994</size>
+    <open-size>240247</open-size>
+  </data>
+  <data type="other">
+    <checksum type="sha256">75ed50f1d5fe590596249194eb2977a760981bc49c90928b761a6d6497317438</checksum>
+    <open-checksum type="sha256">9f924b215189b4ea19696a596cd56bdc91b19c3c5a542a6365709f60c2e7e68a</open-checksum>
+    <location href="repodata/75ed50f1d5fe590596249194eb2977a760981bc49c90928b761a6d6497317438-other.xml.zst"/>
+    <timestamp>1796535533</timestamp>
+    <size>14876</size>
+    <open-size>65593</open-size>
+  </data>
+  <data type="updateinfo">
+    <checksum type="sha256">15785a63d2ef1d07302d019d57565000357f16c1421237558eba5342e218f36d</checksum>
+    <open-checksum type="sha256">ded9c95e1b88197c906603b5d9693c579cb0afeade3bc7f8ec6cae06b962477d</open-checksum>
+    <location href="repodata/15785a63d2ef1d07302d019d57565000357f16c1421237558eba5342e218f36d-updateinfo.xml.zst"/>
+    <timestamp>1796535533</timestamp>
+    <size>51</size>
+    <open-size>42</open-size>
+  </data>
+</repomd>
