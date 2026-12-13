@@ -3,35 +3,35 @@ Hash: SHA512
 
 Acquire-By-Hash: yes
 Architectures: amd64 arm64
-Date: Sun, 13 Dec 2026 17:17:31 +0000
-Description: packages from podman-container-tools-community/skopeo, podman-container-tools-community/buildah, podman-container-tools-community/podman, podman-container-tools-community/containers-common
+Date: Sun, 13 Dec 2026 17:22:20 +0000
+Description: packages from podman-container-tools-community/skopeo, podman-container-tools-community/buildah, podman-container-tools-community/podman, podman-container-tools-community/netavark, podman-container-tools-community/aardvark-dns, podman-container-tools-community/containers-common
 Label: packages
 Origin: podman-container-tools-community
 MD5Sum:
- 3e29d06a9d2b64c45a548e7325697115           371242 Packages
- 434b7d411637b644e08052f62584e6f4            62892 Packages.xz
+ 2b4c71564fc4709b962ceae8314dcd92           378460 Packages
+ 73b90fda633c6708026f65c091152f16            64364 Packages.xz
 SHA1:
- 87025d73139e66358030a4d5bf02b73a432df88b           371242 Packages
- c855aecc2a62161bcdf8d19c6d8c16ac1babd341            62892 Packages.xz
+ 888060832609086dac17dc19ce87476f81376d56           378460 Packages
+ f139723e74f900510f65882494ad174c4b036906            64364 Packages.xz
 SHA256:
- c6b312f57ef212e4da5f9e50387d6772db468301915f89044d82f6890f14cdfb           371242 Packages
- 8bfc1411375c41ceeee51e020fc25d0b14ca554a215d6a1255d8d4365a79b7d2            62892 Packages.xz
+ 7313820c0e5fff6eaf089b2d8621826dbd7b1f27acb4f36fdbf2637ebafa73a8           378460 Packages
+ ae6b61a05b39033510972be959a890a468331c7689615b12a2f5ce221003be45            64364 Packages.xz
 SHA512:
- 3e5e8970d5d2843f22e59e9b151285bf333cffd73672bd12642b33891ee2828ffcba380d71a69b11c2d3afb927f839af4e24a5748bcb14bbebcf2658e96791fc           371242 Packages
- b4d15b86a753ba21e45634f18af79f9fe21c743d4aa620d1aa8a23cef972428b01179d432ab9adeea48f28ce66b05ad0774826e06493d92c5ff199a268f419db            62892 Packages.xz
+ 2c2a1889924fdf109d9603f44269f7569386fadced89bbde65ae53307d30f33866ca7bfabaf26a5c44c45403d74e6a2e3f80d79217f154963ab4b88bb8f9a898           378460 Packages
+ 437ca02e19cc17509e7fe4c7fc2c4bceece8e059d3e1c967ec1d05bb83e5cb85716c558c7e7b5145b159e19348d81142fa5fec5155809e5c50559c2cc5f7283f            64364 Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEWeEzX4Fi9d/+HU2pckPiwtpigLwFAmse0ysACgkQckPiwtpi
-gLx08w//TV/0TY3DnbqWL1nwdj9CPm+dg9JI52hyth4nVcBDAoCbDUzodelxlw0X
-tdiqW3d3RwZVU1sQg345YuvtPOFCvNl5pHKQk7PdPA04bogqqLrQnHEV9RM7cTXF
-ffuHbCxY2es2+EaXV0LW+00IbKFb4anntxRYQrR31R4GsC3p2cAJ1NeCdsqFzhKI
-vu2Igbb/jClDNCy2ROQI/G3LW+7Gm+ZCgTYKWv1MbdvnzpmHG9TIoJyNwKYa8Jnj
-olo0u9H09IOh4dLyPnOf7+bEbSBjff0Ko0xxV/jVoFz652PapM/uY7sVIPpZz+xn
-HTyGeHlU27dC+8C48WnkQDppZtUpsEQljJqVkWfj9/5TholeeYPGWDrA02JidN+T
-3eDaahz6s9mOBz2OwfM5l/0+6akT+kEHxGugoMRal45Rbq1hiNftM0SJyfywBlo4
-CBUu+EHYgQ7ccsCKkrByyaXPgL7s4tQ4sNJyyf6dQ7cGWC94vMhAQO1KW8tXbT5v
-bIopJLFMnSs3vD4N1ty/9jUzabyl5MtcAPSZlQ5YPr5dF9WDJcyafGSC6GaCymbl
-JQ3z6P4Ca9PJXtgIPwp76JVZ85lAm2OgsDq/SbOQCGnzLiJuMVxSxMxboJlSSw0l
-WFVX0LTK2q9ofnUnYz28xuP4gvhnijn7PIe7qgJ3GGo0dLnRX8o=
-=OdR1
+iQIzBAEBCgAdFiEEWeEzX4Fi9d/+HU2pckPiwtpigLwFAmse1EwACgkQckPiwtpi
+gLzYkQ//d2zyrxu3Y2jLBHxgR1mkeI9O1GxGDxxVXTfBrWUGokMuy8IvfCC0Z8+z
+9+xUKooXe3+2gP398Bxtkjt1Iq987QHq3pQadjGe79xwRotcqfgeZKNbN/EXy/6p
+e9vW+zAMAx7CbtZ47dGrK7G3sTKd3vwoAp5O3pw+pJdmdMHYfQ9EuJMJIjKAfkJo
+o+njox67RQPJmY7YkWIxmnOHNJWJafcczIOEbsS3lCi0ulAtvrxvLoFzhKVUh/nc
+Q4uCZmIs0y5yQIf7IdwlvND/cHLmm5T6XnykdXuKHQFzovvPlyFgYFDCYoCC6nU1
+kPhmsuO8LOFzi+Q4GZgdV4AR7Tyol4SRPZzzQ2lwKW0ns+QYCahvBnTKyVoNabxr
+eyvaa5oP+sqUBn9tf9PeiDJY7EYFn7JSW6/hJKhplRY3tYXnLD3XBs/OQfPhPbMH
+TohORMAkav/Sg2sf2q/C76FkLKitNvZPItKM3wRye0izop7akkmiiX3vNN899Kqq
+ThUJqe+ubH0GqWoYwW5KpDM1Dy/8bSQu+jk3mrm47dFWxvCx8yRFy4JBeL04LJ5F
+hL31JEArwf0ME9wZOwSupAIvVLUengFiF2EAq2wMbTUAyV0eZrPyMY70J5YmMvh0
+TK4dqRWETGw26fefA03mTXzvynvwaCp0hdS8WDrdSfZ3CDVzg+E=
+=tGtg
 -----END PGP SIGNATURE-----

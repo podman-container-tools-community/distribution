@@ -6972,6 +6972,154 @@ Homepage: https://github.com/podman-container-tools-community/podman
 Description: Community-built static podman (upstream: github.com/podman-container-tools/podman).
  Manage pods, containers and container images.
 
+Package: netavark
+Architecture: amd64
+Version: 5:2.0.0
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/netavark/issues>
+Installed-Size: 10114
+Provides: container-network-stack (= 2)
+Depends: nftables
+Recommends: aardvark-dns (>= 2.0.0)
+Breaks: aardvark-dns (<< 2.0.0)
+Filename: netavark/releases/download/v2.0.0/netavark_2.0.0_amd64.deb
+Size: 4281676
+MD5sum: c408eb1311616a5449a857212ab5bdb2
+SHA1: 813d5c83743c0eed884799ac61b9cb3b573d3f2a
+SHA256: 615ded772a52f48bd8f4369672e2255aa35dcbcff3229e2a6b97826e90f39267
+SHA512: 7af4de435911bbee32373a6a6b9c4a23ec451ad00606452648dc772babc87ac68eed665463c041d179fb7f830a566dde27587ff32b00332bc81a27c8bfe06d73
+Homepage: https://github.com/podman-container-tools-community/netavark
+Description: Community-built static netavark (upstream: github.com/containers/netavark).
+ Container network stack for podman and buildah.
+
+Package: netavark
+Architecture: arm64
+Version: 5:2.0.0
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/netavark/issues>
+Installed-Size: 9349
+Provides: container-network-stack (= 2)
+Depends: nftables
+Recommends: aardvark-dns (>= 2.0.0)
+Breaks: aardvark-dns (<< 2.0.0)
+Filename: netavark/releases/download/v2.0.0/netavark_2.0.0_arm64.deb
+Size: 4070468
+MD5sum: ca4837110890bc4ea7163dde7f5dea22
+SHA1: ae48e110f79014e2968a569f6b9a52aad2586417
+SHA256: 7f573b0755001df3ffe68ca79bdefed5e97ecf47f0d714168681aa9e80380425
+SHA512: b98dd2e7eec1985922eaa85c1b11a54f4e679e6da3386058f1b7b2be43a695c829bf4a266af76819f74355eb1d5fc5094fbc7039c0ccfb37b1f32f52a2f843e9
+Homepage: https://github.com/podman-container-tools-community/netavark
+Description: Community-built static netavark (upstream: github.com/containers/netavark).
+ Container network stack for podman and buildah.
+
+Package: netavark
+Architecture: amd64
+Version: 5:2.1.0
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/netavark/issues>
+Installed-Size: 10230
+Provides: container-network-stack (= 2)
+Depends: nftables
+Recommends: aardvark-dns (>= 2.0.0)
+Breaks: aardvark-dns (<< 2.0.0)
+Filename: netavark/releases/download/v2.1.0/netavark_2.1.0_amd64.deb
+Size: 4331856
+MD5sum: f20dd83ac42252b690b5bd05b9f0af97
+SHA1: 6b2f0ef13f9a185391c092fb1860ff9a1a36adf9
+SHA256: 759a98a2cf96bdc084811415fcf4308fd3d715de7a4e69c61aaae25ed9b725b1
+SHA512: c0f9fbd2810ab8ddfe9169bef9d8ea46f59afa5606e1cc0533573c1051ef24172963aa3fd3165d34c570b2918e906a959be726a14a8b50e1caf2480928d1f28a
+Homepage: https://github.com/podman-container-tools-community/netavark
+Description: Community-built static netavark (upstream: github.com/containers/netavark).
+ Container network stack for podman and buildah.
+
+Package: netavark
+Architecture: arm64
+Version: 5:2.1.0
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/netavark/issues>
+Installed-Size: 9456
+Provides: container-network-stack (= 2)
+Depends: nftables
+Recommends: aardvark-dns (>= 2.0.0)
+Breaks: aardvark-dns (<< 2.0.0)
+Filename: netavark/releases/download/v2.1.0/netavark_2.1.0_arm64.deb
+Size: 4119658
+MD5sum: 1880d501e983f81d27960b1e6d1055f0
+SHA1: 78ce29abe131a289988a36e3b9beafe643ae2f65
+SHA256: e1241027ae99679574ee6cd6e4e800d4713243686c399135384199450076a25e
+SHA512: d4e9f8f8bd6abe1eda3f03171e578dcd673030863935361863d70f461ee5ba5a0b74607de7d3c786ae2514d8f31fc760dbf739eccfdcddee914bd725334cfa72
+Homepage: https://github.com/podman-container-tools-community/netavark
+Description: Community-built static netavark (upstream: github.com/containers/netavark).
+ Container network stack for podman and buildah.
+
+Package: aardvark-dns
+Architecture: amd64
+Version: 5:2.0.0
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/aardvark-dns/issues>
+Installed-Size: 2386
+Depends: netavark (>= 2.0.0)
+Filename: aardvark-dns/releases/download/v2.0.0/aardvark-dns_2.0.0_amd64.deb
+Size: 1075640
+MD5sum: d6c7845b57756c53cbcfcf70a0eb2a98
+SHA1: f6bc54356abb7d0a7fa3c0f79d4a302ff87e020a
+SHA256: cdf09b6381eac8b3e41c0634913fc774d014c61808ddb840e96403ef8a083983
+SHA512: 19ebb685401d1e25c222d81049ce3fb7986e1005f74657e39fd2d915b824f17fcf0aad2468735f5741b2ecf3ce91a6ed5ff84f4c6e633e48f41ce237dfe9702d
+Homepage: https://github.com/podman-container-tools-community/aardvark-dns
+Description: Community-built static aardvark-dns (upstream: github.com/containers/aardvark-dns).
+ Authoritative DNS server for container names on netavark networks.
+
+Package: aardvark-dns
+Architecture: arm64
+Version: 5:2.0.0
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/aardvark-dns/issues>
+Installed-Size: 2214
+Depends: netavark (>= 2.0.0)
+Filename: aardvark-dns/releases/download/v2.0.0/aardvark-dns_2.0.0_arm64.deb
+Size: 1035730
+MD5sum: d0c0016061571222f33abbfef68ce01e
+SHA1: 039f896d5c52501bed293731daa51fb0fc587a9f
+SHA256: 2d5c94e2a0e03fdfc91265e7dc9e9fdf3a441cfef3825b8aacf09a0c9f0a4839
+SHA512: 93247b6ffc2194338883063f24368293de3478092251de0a44d7a8fcd20b5718bee86f0f0d88da83bb0d8e8b5dc0b191f67ffca3c8aa479ca6587c0ded65e75a
+Homepage: https://github.com/podman-container-tools-community/aardvark-dns
+Description: Community-built static aardvark-dns (upstream: github.com/containers/aardvark-dns).
+ Authoritative DNS server for container names on netavark networks.
+
+Package: aardvark-dns
+Architecture: amd64
+Version: 5:2.1.0
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/aardvark-dns/issues>
+Installed-Size: 2381
+Depends: netavark (>= 2.0.0)
+Filename: aardvark-dns/releases/download/v2.1.0/aardvark-dns_2.1.0_amd64.deb
+Size: 1073630
+MD5sum: c076b7f598486f2ddaaab7e2e69a1937
+SHA1: 5d770b81b823a9dd32148d6fe2a75e1c39986313
+SHA256: d321761828a24c0d09a9cbfb8fa6b2379fcffde80438ba3e61fd63413857e4e0
+SHA512: b84b1a80523db4a65ed50ceb42b3e43e123e475e637ddb25fc476727fa5fbf2482c366050a4983abb27afea29c67d5d3ae0c9eecda8a3426558accb5059eee9f
+Homepage: https://github.com/podman-container-tools-community/aardvark-dns
+Description: Community-built static aardvark-dns (upstream: github.com/containers/aardvark-dns).
+ Authoritative DNS server for container names on netavark networks.
+
+Package: aardvark-dns
+Architecture: arm64
+Version: 5:2.1.0
+Priority: optional
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/aardvark-dns/issues>
+Installed-Size: 2209
+Depends: netavark (>= 2.0.0)
+Filename: aardvark-dns/releases/download/v2.1.0/aardvark-dns_2.1.0_arm64.deb
+Size: 1037034
+MD5sum: cb2a643f5ece95cfd73ba8abd4a9ed3e
+SHA1: 512e6a4624367eac566c515016be6000072a1210
+SHA256: e9bddd3a6cec3ad0382f71cd41c569bd1a438460dc7f2930fc088b35ade9e2c0
+SHA512: a9304423e135020d60f86e3c6716c6601ac686bc9a856a71c5f6c3b11214780f3daffd2bf48698ec27dc9d24bd940d53fe9596cbe8e88dba2c77f7e5175f267e
+Homepage: https://github.com/podman-container-tools-community/aardvark-dns
+Description: Community-built static aardvark-dns (upstream: github.com/containers/aardvark-dns).
+ Authoritative DNS server for container names on netavark networks.
+
 Package: containers-common
 Architecture: all
 Version: 5:0.68.0
