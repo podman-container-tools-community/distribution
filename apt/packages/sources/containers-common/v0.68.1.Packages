@@ -3,19 +3,19 @@ Architecture: all
 Version: 5:0.68.1
 Multi-Arch: foreign
 Priority: optional
-Maintainer: containers-community <https://github.com/containers-community/containers-common/issues>
+Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/containers-common/issues>
 Installed-Size: 74
 Provides: golang-github-containers-common (= 0.68.1)
 Conflicts: golang-github-containers-common
-Breaks: podman (<< 5.7~), buildah (<< 1.42~), skopeo (<< 1.21~)
+Breaks: podman (<< 6:5.7~), buildah (<< 3:1.42~), skopeo (<< 2:1.21~)
 Replaces: golang-github-containers-common, containers-storage
 Filename: containers-common/releases/download/v0.68.1/containers-common_0.68.1_all.deb
-Size: 25408
-MD5sum: 53c321dfc9189e625b5ef41e27ac4e58
-SHA1: 7c0ab30300e6861ee943c96b0ddf2d15a3131c5c
-SHA256: 2ec96e803ca12a80580cb277eec5db51e5f32483059bd8dd0b282e9aa600006c
-SHA512: f6660f14264418ff565295696de37f1212772cd593f165584b7f29f620735d70262cd8543ce39680d2b7560de4453ffdd7093244166b2b5533afd89b9857e790
-Homepage: https://github.com/containers-community/containers-common
+Size: 25420
+MD5sum: 7d7ace5597f7ad94e378d08601976655
+SHA1: 54843fa15bf6c4b715dcc0a3e1d38666e7c80d54
+SHA256: 2304ce853071470fe76edb4d3ecee0f3645bdce13edb7ed1542dcb5e9aa2e874
+SHA512: dfc89d37fcba25aef723c94466e9a62ef24b20943b17816987381f41b0a4981fa2ac3efc2a452460dc7f722df7a78de706977e855a96b0e4a4a384debe651390
+Homepage: https://github.com/podman-container-tools-community/containers-common
 Description: Community build of the containers-common configuration (upstream:
  github.com/containers/container-libs). Default containers.conf, storage.conf,
  registries.conf, policy.json and seccomp.json for podman, buildah and skopeo.
