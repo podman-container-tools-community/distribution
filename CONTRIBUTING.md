@@ -47,10 +47,8 @@ them. [Build and test locally](#build-and-test-locally) has the commands.
 - `packaging/gpg.asc` is the authoritative public key; the tool repositories sign their
   packages with the same key and link here instead of keeping a copy. The private key is
   in the organization secrets `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`. Only runs on
-  `main` sign with it and publish; pull requests use a throwaway key. The file also holds
-  the containers-community key (`B9D5 ... 72B1`), which signed the RPMs of netavark and
-  aardvark-dns released before those repositories moved into this organization; keep it
-  while those releases are indexed.
+  `main` sign with it and publish; pull requests use a throwaway key. Keep it the
+  only key in the file: apt and dnf trust every key there for every package.
 - Never rename or move `apt/packages/`, `apt/packages.sources`, `rpm/packages/` or
   `rpm/packages.repo` on `gh-pages`: users' sources point at them. (The per-tool
   repositories were replaced by this one in December 2026; `install.sh` removes their

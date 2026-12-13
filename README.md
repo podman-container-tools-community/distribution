@@ -41,7 +41,7 @@ sudo apt install podman
 
 On Debian 12 and Ubuntu 24.04, also [use runc](#debian-12-and-ubuntu-2404-runc).
 
-The `.sources` file carries the signing keys. apt reads the index from GitHub Pages and
+The `.sources` file carries the signing key. apt reads the index from GitHub Pages and
 downloads the packages from the tools' GitHub releases.
 
 An older release: `apt list -a podman` shows all versions,
@@ -132,15 +132,16 @@ sudo apt install podman runc
 
 Delete the file once your distribution has crun 1.21 or newer.
 
-## Signing keys
+## Signing key
 
-[`packaging/gpg.asc`](packaging/gpg.asc) holds the keys of this repository. One key signs
-the indices and the packages, fingerprint
-`59E1 335F 8162 F5DF FE1D 4DA9 7243 E2C2 DA62 80BC`. The second one,
-`B9D5 3525 D52C 03C8 56ED 38D3 54CB 7EDE 7DE7 72B1`, signed the packages of netavark and
-aardvark-dns up to v2.1.0 and containers-common up to v0.70.0, released before these
-repositories moved here from the containers-community organization; dnf and zypper need
-it for those RPMs.
+[`packaging/gpg.asc`](packaging/gpg.asc) is the key that signs the indices and the
+packages, fingerprint `59E1 335F 8162 F5DF FE1D 4DA9 7243 E2C2 DA62 80BC`.
+
+Until December 2026 the `.sources` file and `gpg.asc` carried a second key,
+`B9D5 3525 D52C 03C8 56ED 38D3 54CB 7EDE 7DE7 72B1`, of the former containers-community
+organization. Nothing is signed with it anymore. Run `install.sh` again or download the
+`.sources` file again to drop it; with dnf or zypper, `sudo rpm -e gpg-pubkey-7de772b1`
+removes it if it was imported.
 
 ## Contributing
 
