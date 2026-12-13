@@ -22,15 +22,18 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: jkroepke/release-pkg-index@99dfdcfbcb89afb3c2f30bc2ee875b98f4bd6787 # v1.1.1
+    - uses: jkroepke/release-pkg-index@c260c962db5f0c967f965ae2b97554e315e1b742 # v1.2.0
       with:
+        # Each repository may only contribute the package of its own name, so a release
+        # of one tool cannot ship a package that replaces another one or one of the
+        # distribution's.
         repositories: |
-          podman-container-tools-community/skopeo
-          podman-container-tools-community/buildah
-          podman-container-tools-community/podman
-          podman-container-tools-community/netavark
-          podman-container-tools-community/aardvark-dns
-          podman-container-tools-community/containers-common
+          podman-container-tools-community/skopeo: skopeo
+          podman-container-tools-community/buildah: buildah
+          podman-container-tools-community/podman: podman
+          podman-container-tools-community/netavark: netavark
+          podman-container-tools-community/aardvark-dns: aardvark-dns
+          podman-container-tools-community/containers-common: containers-common
         # One APT and one RPM repository for all of them: apt/packages.sources and
         # rpm/packages.repo.
         name: packages
@@ -46,6 +49,10 @@ runs:
           *) "$PACKAGE" --version ;;
           esac
         public-key-file: packaging/gpg.asc
+        # apt trusts the signed index and never checks a .deb itself: only packages our
+        # key signed get into the index, so a release asset uploaded without the key
+        # stays out.
+        verify-package-signatures: true
         publish: ${{ inputs.publish }}
         force: ${{ inputs.force }}
         gpg-private-key: ${{ inputs.gpg-private-key }}

@@ -166,12 +166,6 @@ distribution:
 [`packaging/gpg.asc`](packaging/gpg.asc) is the key that signs the indices and the
 packages, fingerprint `59E1 335F 8162 F5DF FE1D 4DA9 7243 E2C2 DA62 80BC`.
 
-Until December 2026 the `.sources` file and `gpg.asc` carried a second key,
-`B9D5 3525 D52C 03C8 56ED 38D3 54CB 7EDE 7DE7 72B1`, of the former containers-community
-organization. Nothing is signed with it anymore. Run `install.sh` again or download the
-`.sources` file again to drop it; with dnf or zypper, `sudo rpm -e gpg-pubkey-7de772b1`
-removes it if it was imported.
-
 ## Contributing
 
 How the repositories are built: [`CONTRIBUTING.md`](CONTRIBUTING.md).
