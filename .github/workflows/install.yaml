@@ -61,8 +61,13 @@ jobs:
               if command -v apt-get >/dev/null; then
                 apt-get update -q
                 DEBIAN_FRONTEND=noninteractive apt-get install -y -q ca-certificates curl
+              else
+                # A setup by hand, as dnf config-manager writes it: install.sh replaces it.
+                curl -fsSL -o /etc/yum.repos.d/packages.repo \
+                  https://podman-container-tools-community.github.io/distribution/rpm/packages.repo
               fi
               sh </install.sh # like curl | sh: the script on stdin
+              [ ! -e /etc/yum.repos.d/packages.repo ]
               if command -v apt-get >/dev/null; then
                 runc=""
                 [ ! -f /etc/containers/containers.conf.d/50-runc.conf ] || runc=runc
@@ -110,7 +115,6 @@ jobs:
               # A bridge network, name resolution and the way out, with the podman installed.
               network_test() {
                 podman version --format "{{.Client.Version}}" | grep "^$1\."
-                podman info --format "{{.Host.NetworkBackendInfo}}"
                 podman network create "test$1"
                 podman run -d --rm --network "test$1" --name "web$1" docker.io/library/alpine:3 sleep 120
                 podman run --rm --network "test$1" docker.io/library/alpine:3 \

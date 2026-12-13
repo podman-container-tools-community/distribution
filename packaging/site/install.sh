@@ -62,10 +62,11 @@ remove_old() {
 # packages.repo that dnf config-manager writes or the one zypper addrepo names after the
 # repository. Two files with the same repository are an error for dnf and zypper.
 remove_same() {
-  for file in "$1"/*.repo; do
-    if [ -f "${file}" ] && [ "${file}" != "$2" ] && grep -qxF "[${REPO_ID}]" "${file}"; then
-      rm -f "${file}"
-      log "removed ${file}: replaced by $2"
+  # sh has no local variables: the callers use "file".
+  for other in "$1"/*.repo; do
+    if [ -f "${other}" ] && [ "${other}" != "$2" ] && grep -qxF "[${REPO_ID}]" "${other}"; then
+      rm -f "${other}"
+      log "removed ${other}: replaced by $2"
     fi
   done
 }
@@ -109,11 +110,11 @@ setup_dnf() {
   # RHEL 10 ships netavark 2 itself. Asked without our repository, while its key may not
   # be imported yet. No answer: take ours.
   file="/etc/yum.repos.d/${REPO_FILE}.repo"
+  remove_same /etc/yum.repos.d "${file}"
   without=""
   [ ! -f "${file}" ] || without="--disablerepo=${REPO_ID}"
   # shellcheck disable=SC2086 # without is an option or nothing
   netavark="$(dnf -q repoquery ${without} --latest-limit=1 --qf '%{version}\n' netavark </dev/null 2>/dev/null | head -n 1)" || netavark=""
-  remove_same /etc/yum.repos.d "${file}"
   download "${PAGES}/rpm/packages.repo" "${file}"
   case "${netavark}" in
   [2-9].* | [1-9][0-9]*.*)
