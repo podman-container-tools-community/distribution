@@ -132,5 +132,7 @@ jobs:
               network_test "${BEFORE}"
               apt-get full-upgrade -y -q
               dpkg-query -W podman netavark aardvark-dns containers-common
+              # Podman before 4.8 kept its state in BoltDB, which Podman 6 no longer reads.
+              [ ! -f /var/lib/containers/storage/libpod/bolt_state.db ] || podman system migrate --migrate-db
               network_test 6
             '

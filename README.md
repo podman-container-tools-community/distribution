@@ -90,6 +90,10 @@ An older release: `zypper search -s podman` shows all versions,
   epoch, with dnf and zypper through the repository's `priority=10`. `apt upgrade`
   replaces netavark, aardvark-dns and buildah and holds podman back; `apt full-upgrade`
   replaces podman as well, which is a new major version on most distributions.
+- Podman 6 no longer reads the BoltDB database that Podman before 4.8 created, on
+  Debian 12 for example. After the upgrade, reboot or run
+  `sudo podman system migrate --migrate-db` while no other podman process runs, and the
+  same without `sudo` for each rootless user.
 - Only one tool from here, the rest from your distribution? See
   [One tool only](#one-tool-only).
 - The other runtime helpers, such as `conmon`, `crun` and `passt`, come from your
