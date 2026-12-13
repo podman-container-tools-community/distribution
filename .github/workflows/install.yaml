@@ -1,10 +1,15 @@
 name: install
 
 # Runs packaging/site/install.sh in a container of each supported distribution against the
-# live repositories on GitHub Pages, installs podman and buildah, checks its major version and starts
-# containers on a bridge network: one resolves another by name (aardvark-dns) and
-# reaches the internet (netavark), and runs a buildah container. --cgroupns=host gives podman the runner's cgroup tree,
-# as on a real host; in a private cgroup namespace the pids controller is missing.
+# live repositories on GitHub Pages, installs podman and buildah, checks its major version
+# and starts containers on a bridge network: one resolves another by name (aardvark-dns)
+# and reaches the internet (netavark), and runs a buildah container. --cgroupns=host
+# gives podman the runner's cgroup tree, as on a real host; in a private cgroup namespace
+# the pids controller is missing.
+# The upgrade job covers a machine that already runs the distribution's podman: apt
+# upgrade replaces netavark and aardvark-dns and holds podman back, so the
+# distribution's podman has to work on our netavark 2 until apt full-upgrade replaces
+# podman too. dnf has no such state: it replaces all of them at once.
 # Runs on pull requests that change the script, weekly (distributions move on) and by
 # hand.
 
@@ -56,8 +61,13 @@ jobs:
               if command -v apt-get >/dev/null; then
                 apt-get update -q
                 DEBIAN_FRONTEND=noninteractive apt-get install -y -q ca-certificates curl
+              else
+                # A setup by hand, as dnf config-manager writes it: install.sh replaces it.
+                curl -fsSL -o /etc/yum.repos.d/packages.repo \
+                  https://podman-container-tools-community.github.io/distribution/rpm/packages.repo
               fi
               sh </install.sh # like curl | sh: the script on stdin
+              [ ! -e /etc/yum.repos.d/packages.repo ]
               if command -v apt-get >/dev/null; then
                 runc=""
                 [ ! -f /etc/containers/containers.conf.d/50-runc.conf ] || runc=runc
@@ -76,4 +86,53 @@ jobs:
               podman stop -t 0 web
               ctr="$(buildah from docker.io/library/alpine:3)"
               buildah run "${ctr}" -- true
+            '
+
+  upgrade:
+    name: upgrade ${{ matrix.image }}
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # before: the major version of the distribution's podman
+          - { image: docker.io/library/debian:12, before: "4" } # runc
+          - { image: docker.io/library/debian:13, before: "5" }
+          - { image: docker.io/library/ubuntu:24.04, before: "4" } # runc
+          - { image: docker.io/library/ubuntu:26.04, before: "5" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Upgrade the distribution's podman and run containers at each step
+        env:
+          IMAGE: ${{ matrix.image }}
+          BEFORE: ${{ matrix.before }}
+        run: |
+          docker run --rm --privileged --cgroupns=host -e BEFORE -e DEBIAN_FRONTEND=noninteractive \
+            -v "${PWD}/packaging/site/install.sh:/install.sh:ro" "${IMAGE}" sh -euxc '
+              # A bridge network, name resolution and the way out, with the podman installed.
+              network_test() {
+                podman version --format "{{.Client.Version}}" | grep "^$1\."
+                podman network create "test$1"
+                podman run -d --rm --network "test$1" --name "web$1" docker.io/library/alpine:3 sleep 120
+                podman run --rm --network "test$1" docker.io/library/alpine:3 \
+                  sh -c "nslookup web$1.dns.podman && wget -q -O /dev/null https://github.com"
+                podman stop -t 0 "web$1"
+              }
+              apt-get update -q
+              apt-get install -y -q ca-certificates curl podman
+              sh </install.sh
+              # As install.sh says where crun is too old for our builds.
+              [ ! -f /etc/containers/containers.conf.d/50-runc.conf ] || apt-get install -y -q runc
+              apt-get upgrade -y -q
+              dpkg-query -W podman netavark aardvark-dns
+              dpkg-query -W -f "\${Version}\n" netavark | grep "^5:"
+              network_test "${BEFORE}"
+              apt-get full-upgrade -y -q
+              dpkg-query -W podman netavark aardvark-dns containers-common
+              # Podman before 4.8 kept its state in BoltDB, which Podman 6 no longer reads.
+              [ ! -f /var/lib/containers/storage/libpod/bolt_state.db ] || podman system migrate --migrate-db
+              network_test 6
             '

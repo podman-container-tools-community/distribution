@@ -163,12 +163,15 @@ describes the layout of the site and how apt and dnf find the packages. In short
   indices served locally and the real release assets.
 - **install.sh** adds the one repository, removes the per-tool `.sources` and `.repo`
   files of earlier setups (ours and containers-community's, only if they point at one of
-  the two Pages sites) and makes runc the runtime where crun is too old. With dnf it asks
+  the two Pages sites) and a second `.repo` file that defines our repository, and makes
+  runc the runtime where crun is too old. With dnf it asks
   for the distribution's netavark first and excludes netavark and aardvark-dns from our
   repository where that is 2.0 or newer. dnf and zypper refresh, and import the key for,
   our repository only. `install.yaml` runs it in a container per distribution against
   the live repositories, checks the podman major version that apt or dnf picks, starts
-  containers on a bridge network and runs a buildah container. When a distribution moves on (new crun or
+  containers on a bridge network and runs a buildah container. Its `upgrade` job starts from the
+  distribution's podman and runs the same containers after `apt upgrade` (the distribution's
+  podman on our netavark) and after `apt full-upgrade`. When a distribution moves on (new crun or
   containers-common), adjust the runc case in `install.sh`, the matrix and the table in
   `README.md` together.
 

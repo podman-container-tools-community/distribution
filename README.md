@@ -85,8 +85,17 @@ An older release: `zypper search -s podman` shows all versions,
 
 ## Good to know
 
-- Once the repository is added, upgrades keep the tools on these builds: with apt through
-  the packages' epoch, with dnf and zypper through the repository's `priority=10`.
+- Once the repository is added, upgrades move all six packages to these builds, also the
+  ones you installed from your distribution before: with apt through the packages'
+  epoch, with dnf and zypper through the repository's `priority=10`. `apt upgrade`
+  replaces netavark, aardvark-dns and buildah and holds podman back; `apt full-upgrade`
+  replaces podman as well, which is a new major version on most distributions.
+- Podman 6 no longer reads the BoltDB database that Podman before 4.8 created, on
+  Debian 12 for example. After the upgrade, reboot or run
+  `sudo podman system migrate --migrate-db` while no other podman process runs, and the
+  same without `sudo` for each rootless user.
+- Only one tool from here, the rest from your distribution? See
+  [One tool only](#one-tool-only).
 - The other runtime helpers, such as `conmon`, `crun` and `passt`, come from your
   distribution. buildah and podman don't install on Ubuntu 22.04, which has no passt.
 - Back to your distribution's package: remove the `.sources` or `.repo` file, then run
@@ -131,6 +140,26 @@ sudo apt install podman runc
 ```
 
 Delete the file once your distribution has crun 1.21 or newer.
+
+## One tool only
+
+To take, say, skopeo from this repository and leave podman, buildah and netavark to your
+distribution:
+
+- apt: create `/etc/apt/preferences.d/podman-container-tools-community` before the next
+  upgrade:
+
+  ```
+  Package: *
+  Pin: release o=podman-container-tools-community
+  Pin-Priority: 100
+
+  Package: skopeo
+  Pin: release o=podman-container-tools-community
+  Pin-Priority: 500
+  ```
+
+- dnf: add `includepkgs=skopeo` to the `.repo` file.
 
 ## Signing key
 
