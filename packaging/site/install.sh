@@ -10,6 +10,7 @@
 # Running the script again rewrites the same files. It also removes the per-tool files
 # that earlier versions of it wrote (skopeo, buildah, podman, and netavark, aardvark-dns
 # and containers-common of containers-community): those repositories are gone.
+# A second .repo file with this repository, from a setup by hand, is removed as well.
 #
 # The crun of Debian 12 and Ubuntu 24.04 (1.8, 1.14) is too old for these podman and
 # buildah builds ("unknown version specified"), so there the script makes runc the
@@ -57,6 +58,18 @@ remove_old() {
   done
 }
 
+# remove_same DIR FILE: other .repo files that define our repository, such as the
+# packages.repo that dnf config-manager writes or the one zypper addrepo names after the
+# repository. Two files with the same repository are an error for dnf and zypper.
+remove_same() {
+  for file in "$1"/*.repo; do
+    if [ -f "${file}" ] && [ "${file}" != "$2" ] && grep -qxF "[${REPO_ID}]" "${file}"; then
+      rm -f "${file}"
+      log "removed ${file}: replaced by $2"
+    fi
+  done
+}
+
 setup_apt() {
   remove_old /etc/apt/sources.list.d sources
   download "${PAGES}/apt/packages.sources" "/etc/apt/sources.list.d/${REPO_FILE}.sources"
@@ -70,6 +83,10 @@ setup_apt() {
       "${codename}" >"${runc}"
     log "wrote ${runc}: crun on ${codename} is too old"
     packages="podman runc"
+    # The file applies to a podman that is installed already, too.
+    if command -v podman >/dev/null && ! command -v runc >/dev/null; then
+      log "podman is installed and now uses runc, which is missing: run apt-get install runc"
+    fi
     ;;
   *)
     # Left by this script before an upgrade of the distribution.
@@ -96,6 +113,7 @@ setup_dnf() {
   [ ! -f "${file}" ] || without="--disablerepo=${REPO_ID}"
   # shellcheck disable=SC2086 # without is an option or nothing
   netavark="$(dnf -q repoquery ${without} --latest-limit=1 --qf '%{version}\n' netavark </dev/null 2>/dev/null | head -n 1)" || netavark=""
+  remove_same /etc/yum.repos.d "${file}"
   download "${PAGES}/rpm/packages.repo" "${file}"
   case "${netavark}" in
   [2-9].* | [1-9][0-9]*.*)
@@ -110,6 +128,7 @@ setup_dnf() {
 
 setup_zypper() {
   remove_old /etc/zypp/repos.d repo
+  remove_same /etc/zypp/repos.d "/etc/zypp/repos.d/${REPO_FILE}.repo"
   download "${PAGES}/rpm/packages.repo" "/etc/zypp/repos.d/${REPO_FILE}.repo"
   # The key is imported for this repository only.
   zypper --non-interactive --gpg-auto-import-keys refresh "${REPO_ID}" </dev/null
