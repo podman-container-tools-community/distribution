@@ -3,17 +3,17 @@ Architecture: amd64
 Version: 6:6.2.1
 Priority: optional
 Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/podman/issues>
-Installed-Size: 86718
-Depends: conmon, crun | runc, netavark (>= 2.0.0), passt, golang-github-containers-common (>= 0.68) | containers-common (>= 0.68)
+Installed-Size: 86770
+Depends: conmon, crun, netavark (>= 2.0.0), passt, golang-github-containers-common (>= 0.68) | containers-common (>= 0.68)
 Recommends: aardvark-dns (>= 2.0.0), catatonit | tini | dumb-init, uidmap, fuse-overlayfs, dbus-user-session
 Conflicts: podman-remote
 Replaces: podman-remote
 Filename: podman/releases/download/v6.2.1/podman_6.2.1_amd64.deb
-Size: 34565962
-MD5sum: b4d5f2a3903f655804db0f1087a2718c
-SHA1: 3ad84144086e84e274b794cad46b1eb9689458ef
-SHA256: 1d9669c541e12b5979a26351d644d6c8a10bb7ea391348aa85f5149a76cdacae
-SHA512: ca1081a44a90b9d343a511bb162427c9467ac3bc18ffe073a0f5aef7b2b929a9f4ae620aba8005147320f22d72ac3a54f6d66535c1e7abbbe74735400ee57596
+Size: 34582658
+MD5sum: f9d383a317618a21e014cb0493f0a8a3
+SHA1: 8d303d5192c900af83486d00e22077827b6abf69
+SHA256: e35c93fadf8aacd75878662fb7e0f623dd6201a3ba380431efb3ac7dfc55ac33
+SHA512: b2c14064aab2fa28f8d89f599797cc894e5d613a99ca374b6113f66799e147435a7ce2483b2a29b41e0979194be7b83cf2b18befd3e8a8ffd1cca1ba00144f52
 Homepage: https://github.com/podman-container-tools-community/podman
 Description: Community-built static podman (upstream: github.com/podman-container-tools/podman).
  Manage pods, containers and container images.
@@ -23,17 +23,17 @@ Architecture: arm64
 Version: 6:6.2.1
 Priority: optional
 Maintainer: podman-container-tools-community <https://github.com/podman-container-tools-community/podman/issues>
-Installed-Size: 79716
-Depends: conmon, crun | runc, netavark (>= 2.0.0), passt, golang-github-containers-common (>= 0.68) | containers-common (>= 0.68)
+Installed-Size: 79803
+Depends: conmon, crun, netavark (>= 2.0.0), passt, golang-github-containers-common (>= 0.68) | containers-common (>= 0.68)
 Recommends: aardvark-dns (>= 2.0.0), catatonit | tini | dumb-init, uidmap, fuse-overlayfs, dbus-user-session
 Conflicts: podman-remote
 Replaces: podman-remote
 Filename: podman/releases/download/v6.2.1/podman_6.2.1_arm64.deb
-Size: 31163464
-MD5sum: 912073d031eacc96528a63262d38aa35
-SHA1: d555ccf4e0463d6613d6e4a1ac0eb1c40deb237d
-SHA256: 005ab1e0c01686ee141fe76b98d16015ce7df287f092ea4415a28818dad0d9d6
-SHA512: fbad83afb1ab262f863d91fe0ec3f0f5fc8482b5c09f44239ab9a8c6b8de008421b63c27217c9b50524b16b0f6bd37e52b2a669ca77133144a88cc7306789c07
+Size: 31185260
+MD5sum: 8b3869defa35de6c8cee38af3e1e72bc
+SHA1: 3a5e66c0b0cc04ccdeb2a44f80b67afc1aad247b
+SHA256: 80ed213831178bcd6d47460bc7988e0df15b09e6697f4ff06f43ec52ee2d6503
+SHA512: d42055632c74c5ab7a6252cd30cda3b3593a0c7bf1e2dfe13dd0775f23650ecab2ad8cba9f1608ae40e4a0805e5b777837f53a18f43a80ed1e4751a01ae9376f
 Homepage: https://github.com/podman-container-tools-community/podman
 Description: Community-built static podman (upstream: github.com/podman-container-tools/podman).
  Manage pods, containers and container images.
