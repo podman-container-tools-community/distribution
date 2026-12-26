@@ -3,7 +3,7 @@ Hash: SHA512
 
 Acquire-By-Hash: yes
 Architectures: amd64 arm64
-Date: Wed, 23 Dec 2026 02:55:55 +0000
+Date: Sat, 26 Dec 2026 16:04:00 +0000
 Description: packages from podman-container-tools-community/skopeo, podman-container-tools-community/buildah, podman-container-tools-community/podman, podman-container-tools-community/netavark, podman-container-tools-community/aardvark-dns, podman-container-tools-community/containers-common
 Label: packages
 Origin: podman-container-tools-community
@@ -21,17 +21,17 @@ SHA512:
  c348a3ded3aaea4aea4e0e98858246a8cafc6feb48153afa5a742bc5538f3eb354f21e866ca15333c72421141d3a6b315dbb9ba27f17585736fe6085d4372280            64368 Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEWeEzX4Fi9d/+HU2pckPiwtpigLwFAmsrODsACgkQckPiwtpi
-gLyKMhAAzx2F3ujSbtTE3HKSLrS67a5GJnA46MxBYeG9kyRFxYOVHYAntOwOJdIX
-dKD8eWszCEGFPqq/VWZ7P/PRMcPdDeG9npiBlKp5Hzv34gaRXRE8bfBuYCdYoAVg
-9YkVuNK7estB4bbL6uMh5nTfM+Xw/iVLwmXA7YqnuIm3KVMRyUIJ/TTNF2MtCdtK
-LBddwvgE2//9lK949qkudXRel75qafhoItOuTdG3bfYsDCK5Gcz3O/v0WTmm2Ntq
-aWsTsEPZq/kRJMymbHRaP+1vLtUsxV1PjEWyqGSRMdEZ/se1NYsxjoIPb3iytQXh
-bxlOKh3TeBcHdddPGJef/GI6Gd9ksDzdTzmAOCp7DlJZ8NJZ+XIeMMGwj9F1f7h3
-U0YxRoVW+kQyGUEFZ3j/czfkmBrAp/LS6yRwmB5zDAzNm88/F3r50zVwB34wddf0
-sB5vx8YoAq4a95meS3tw53vlOimLvB/5AFxXw9HV6Jm7+Mp0b2wVL++lwDC10nG+
-AyZhmzFjGP43lylP15/mG9U6peKBn27mInrUb58djkuaWmuOSs2vPx/dknwqOMAw
-G34Dr2RJRgXfMgV2lIxLngLnWx7XYJXLoGlozBzqRW4SrZEZoU8PC6OZLOadYUSm
-g85ztNY/GH8VxxZEO9i55JKIWM6bNS3+K3RG1Th8wGM2tiRaGqY=
-=WP9S
+iQIzBAEBCgAdFiEEWeEzX4Fi9d/+HU2pckPiwtpigLwFAmsv5XAACgkQckPiwtpi
+gLxURhAAqtcBgKyVcL8O5N+9n23pmN/SCafx+wjk9ouqwy6MvJq3SukXPDicg6ZQ
+ICcwMzZaKWuS0TxHNQA3DlOIVql83oEGthiH9hlMCTfArefm9kJld/8D24X+sCzg
+7op8dD0J8qxhhCoUMyHdbWN2tx02QMTy/+TwKq3m50ZkrbgFIRYvZ1Ci2F8JkKCa
++u6JzOGwcVGAlAyJsWp8QU9RMbdf1tFt2so4Rxygbm3650+7cvqIwa05NpRlBTmG
+Hpqrsp0oDR2uFxVDqnhlVzoq7d0CqdQ7k8SG39nDldf+hN//1jS36jaj/VvaIELw
+Hr3QLqoQR7qDWXpSmFBIzpyCP0vb36p6yBpIwdp3B3cKR6y+VcFSkWegXa417sxE
+E1VgRhrjAkJXC96p8BkawNE3+P6u4JGuZOvjzsmVjpVqt5mlb0w57cZ59/OQnlYT
+tPVqCI88VVYY2uT5QaggdtmPydX3VDgunEhE7IvQKTAkvBEgSdMpvL8BHAuFCiQE
+b68yPTkN7x29+yxvEPcKWM677vufSZLdogA81lFUvGygyALOz7BZMmrxUt/eweQ1
+imKxoLd/1jyki3MnAh3FmUHq2WhfuVoFqR+aeeHAp1qPPfkNCDC6iS5vutWpYeZc
+M0uMwyDEXd9GB75F/cHrMINEUcY9VXVQBI22i7qq3eI/O8K9SHg=
+=bFtC
 -----END PGP SIGNATURE-----
