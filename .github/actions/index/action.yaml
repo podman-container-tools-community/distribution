@@ -22,7 +22,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: jkroepke/release-pkg-index@c260c962db5f0c967f965ae2b97554e315e1b742 # v1.2.0
+    - uses: jkroepke/release-pkg-index@d09dbf10db1255f34c91e7dde1d48c88062fb4c3 # v1.2.2
       with:
         # Each repository may only contribute the package of its own name, so a release
         # of one tool cannot ship a package that replaces another one or one of the

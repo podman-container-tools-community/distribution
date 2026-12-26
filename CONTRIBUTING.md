@@ -157,7 +157,8 @@ describes the layout of the site and how apt and dnf find the packages. In short
 - **Package checks.** A package gets into the index only if that key signed it
   (`verify-package-signatures`) and if it has the name of the repository whose release
   carries it (the names in `repositories`). Everything else is left out with a warning
-  in the run. A new package name needs an entry there.
+  in the run. When nothing of a tool is left in a format, the run fails and the published
+  site stays as it is. A new package name needs an entry there.
 - **Two jobs.** `publish` runs for pull requests with a token that can only read;
   `pages` runs on `main` with `contents: write` and the key. Both call
   `.github/actions/index`, so a pull request tests what `main` publishes. Change the
